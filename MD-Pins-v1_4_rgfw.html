@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E5173F" id="tc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MD Pins</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTUxNzNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY1QTVGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMzIgNTRzMTUtMTIuNiAxNS0yNmExNSAxNSAwIDEgMC0zMCAwYzAgMTMuNCAxNSAyNiAxNSAyNnoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIgMTVsMy42IDcuOSA3LjkgMy42LTcuOSAzLjZMMzIgMzhsLTMuNi03LjktNy45LTMuNiA3LjktMy42eiIgZmlsbD0iI0U1MTczRiIvPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRTUxNzNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkY1QTVGIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMzIgNTRzMTUtMTIuNiAxNS0yNmExNSAxNSAwIDEgMC0zMCAwYzAgMTMuNCAxNSAyNiAxNSAyNnoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzIgMTVsMy42IDcuOSA3LjkgMy42LTcuOSAzLjZMMzIgMzhsLTMuNi03LjktNy45LTMuNiA3LjktMy42eiIgZmlsbD0iI0U1MTczRiIvPjwvc3ZnPg==">
+<style>
+:root{--bg:#F5F5F8;--card:#fff;--card2:#F0F1F5;--ink:#16171F;--mut:#6B6F7E;--line:#E7E8EE;--b1:#E5173F;--b2:#FF5A5F;--amb:#FFB020;--amb2:#FF8A00;--navy:#161823;--ok:#18A957;--warn:#E8890C;--bad:#E5173F;--sh:0 6px 18px rgba(22,23,31,.08);--r:20px}
+[data-theme=dark]{--bg:#0E0F14;--card:#181A23;--card2:#21242F;--ink:#F2F3F7;--mut:#9A9FB1;--line:#272A37;--navy:#0B0C10;--sh:0 6px 18px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.5;font-size:15px;overscroll-behavior-y:contain}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ltr{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.hide{display:none!important}
+
+/* ---- home header ---- */
+.hdr{position:relative;background:linear-gradient(140deg,var(--b1) 0%,var(--b2) 100%);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 96px;border-radius:0 0 34px 34px;overflow:hidden}
+.hdr .ct{position:absolute;inset:0;width:100%;height:100%;opacity:.17;pointer-events:none}
+.bar{position:relative;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:.2px}
+.logo svg{width:34px;height:34px}
+.bar .sp{flex:1}
+.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.18);color:#fff}
+.ib:active{background:rgba(255,255,255,.3)}
+.ib.dk{background:var(--card2);color:var(--ink)}
+.hint{position:relative;margin-top:14px;font-size:13px;opacity:.95;min-height:20px}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-72px;z-index:2}
+.go{position:relative;width:132px;height:132px;border-radius:50%;background:linear-gradient(145deg,var(--amb),var(--amb2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(255,138,0,.45),0 0 0 7px var(--bg);isolation:isolate}
+.go .i{width:54px;height:54px;stroke-width:1.8}
+.go::before,.go::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--amb);opacity:0;z-index:-1;animation:rad 2.6s ease-out infinite}
+.go::after{animation-delay:1.3s}
+@keyframes rad{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+.go:active{transform:scale(.96)}
+.hero b{margin-top:10px;font-size:17px}
+.hero small{color:var(--mut);font-size:12.5px}
+@media (prefers-reduced-motion:reduce){.go::before,.go::after{animation:none}}
+
+.wrap{max-width:640px;margin:0 auto;padding:0 14px 40px}
+.stats{display:flex;gap:10px;margin:16px 0 10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:start}
+.stat .n{font-size:22px;font-weight:800;line-height:1}
+.stat small{display:block;color:var(--mut);font-size:12px}
+.stat.on{border-color:var(--amb);box-shadow:0 0 0 2px rgba(255,176,32,.28)}
+.stat .ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.stat.f .ico{background:linear-gradient(135deg,var(--amb),var(--amb2))}
+.add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border:1.5px dashed var(--line);border-radius:16px;color:var(--mut);font-weight:600;background:transparent}
+.add:active{background:var(--card2)}
+.banner{display:flex;align-items:center;gap:10px;background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.5);border-radius:16px;padding:10px 12px;margin:12px 0;font-size:13.5px}
+.banner b{display:block}
+.banner button{margin-inline-start:auto;background:var(--amb);color:#2a1a00;font-weight:700;border-radius:12px;padding:8px 12px;white-space:nowrap}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 12px;margin-top:12px}
+.search input{flex:1;border:0;background:transparent;outline:0;padding:12px 0;min-width:0}
+.search .i{color:var(--mut)}
+.sortb{background:var(--card2);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:13.5px;white-space:nowrap;flex:none}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.plus{border-style:dashed;color:var(--mut)}
+
+.list{display:grid;gap:10px;margin-top:8px}
+.pcard{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 14px 11px 11px;box-shadow:var(--sh);overflow:hidden;text-align:start;width:100%}
+.pcard::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--c,#999)}
+.pcard:active{transform:scale(.99)}
+.th{width:54px;height:54px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;background:var(--c,#999);overflow:hidden;margin-inline-start:4px}
+.th img{width:100%;height:100%;object-fit:cover}
+.th .i{width:26px;height:26px}
+.pi{flex:1;min-width:0}
+.pi b{display:flex;align-items:center;gap:6px;font-size:15.5px}
+.pi b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi b .i{width:15px;height:15px;color:var(--amb2)}
+.pi small{display:block;color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi .ds{color:var(--b1);font-weight:700}
+.nv{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.nv:active{transform:scale(.94)}
+.empty{text-align:center;color:var(--mut);padding:30px 14px}
+.empty svg{width:84px;height:84px;margin-bottom:6px;color:var(--b2);opacity:.9}
+
+/* ---- layers ---- */
+#layers{position:fixed;inset:0;z-index:50;pointer-events:none}
+.layer{position:absolute;inset:0;pointer-events:auto}
+.layer.page{background:var(--bg);overflow-y:auto;transform:translateY(14px);opacity:0;transition:transform .18s ease,opacity .18s ease}
+.layer.page.on{transform:none;opacity:1}
+.layer.sheet,.layer.modal{background:rgba(10,11,16,.55);opacity:0;transition:opacity .18s}
+.layer.sheet.on,.layer.modal.on{opacity:1}
+.panel{position:absolute;inset-inline:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 18px);max-height:88vh;overflow-y:auto;transform:translateY(40px);transition:transform .2s ease;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.sheet.on .panel{transform:none}
+.grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.panel h3{margin:4px 2px 12px;font-size:17px}
+.dlg{position:absolute;inset-inline:22px;top:50%;transform:translateY(-50%) scale(.96);background:var(--card);border-radius:24px;padding:20px 18px 14px;max-height:80vh;overflow-y:auto;transition:transform .18s}
+.modal.on .dlg{transform:translateY(-50%)}
+.dlg h3{margin:0 0 8px;font-size:17px}
+.dlg p{margin:0 0 14px;color:var(--mut);white-space:pre-line}
+.dlg .bt{display:grid;gap:8px}
+.top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px;background:var(--bg)}
+.top h2{margin:0;font-size:18px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.body{padding:4px 14px 40px;max-width:640px;margin:0 auto}
+
+/* ---- buttons / fields ---- */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:15px;padding:0 16px;font-weight:700;background:var(--card2);width:100%}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff}
+.btn.amb{background:linear-gradient(135deg,var(--amb),var(--amb2));color:#2a1500}
+.btn.bad{background:rgba(229,23,63,.12);color:var(--bad)}
+.btn.sm{min-height:38px;font-size:13.5px;border-radius:12px;width:auto;padding:0 12px}
+.btn[disabled]{opacity:.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 4px;font-size:12.5px;font-weight:600}
+.act .i{color:var(--b1)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:4px 14px;margin:10px 0}
+.kv{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:0}
+.kv .k{color:var(--mut);font-size:12.5px;min-width:74px}
+.kv .v{flex:1;font-weight:600;word-break:break-word;min-width:0}
+.kv .cp{background:var(--card2);border-radius:10px;padding:7px 10px;font-size:12px;flex:none}
+label.f{display:block;margin:12px 2px 5px;font-size:13px;color:var(--mut);font-weight:600}
+.in{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;outline:0;min-height:48px}
+.in:focus{border-color:var(--b2)}
+textarea.in{min-height:84px;resize:vertical}
+.st{font-size:12.5px;margin:4px 3px 0;min-height:18px}
+.st.ok{color:var(--ok)}.st.er{color:var(--bad)}
+.seg{display:flex;background:var(--card2);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;padding:9px 6px;border-radius:11px;font-weight:600;font-size:13.5px}
+.seg button.on{background:var(--card);box-shadow:var(--sh)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sw{width:34px;height:34px;border-radius:50%;background:var(--c);border:3px solid transparent}
+.sw.on{border-color:var(--ink)}
+.tg{position:relative;width:46px;height:28px;border-radius:14px;background:var(--line);flex:none;transition:background .15s}
+.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.tg.on{background:var(--ok)}
+.tg.on::after{transform:translateX(-18px)}
+[dir=rtl] .tg.on::after{transform:translateX(-18px)}
+.row2{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row2:last-child{border-bottom:0}
+.row2 .t{flex:1;min-width:0}
+.row2 .t b{display:block}
+.row2 .t small{color:var(--mut);font-size:12.5px}
+details.card{padding:0}
+details.card>summary{list-style:none;padding:14px;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";margin-inline-start:auto;width:9px;height:9px;border-inline-end:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .15s}
+details.card[open]>summary::after{transform:rotate(-135deg)}
+details.card>.in2{padding:0 14px 14px}
+.help{background:var(--card2);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:13.5px}
+.help ol{margin:6px 0;padding-inline-start:20px}
+.help code{direction:ltr;unicode-bidi:embed;background:var(--card);border-radius:6px;padding:1px 5px;font-size:12.5px;word-break:break-all}
+.photo{width:100%;border-radius:16px;display:block;margin:10px 0;max-height:320px;object-fit:cover}
+.edph{display:flex;align-items:center;gap:12px}
+.edph img{width:84px;height:84px;border-radius:14px;object-fit:cover}
+
+/* capture */
+.acc{text-align:center;padding:6px 0 4px}
+.acc .big{font-size:50px;font-weight:800;line-height:1.1;direction:ltr}
+.acc.g .big{color:var(--ok)}.acc.y .big{color:var(--warn)}.acc.r .big{color:var(--bad)}
+.acc small{color:var(--mut)}
+.prog{height:8px;background:var(--card2);border-radius:5px;overflow:hidden;margin:12px 0}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b1),var(--amb));transition:width .2s linear}
+.qrbox{display:grid;place-items:center;margin:10px 0}
+.qrbox canvas{width:min(78vw,320px);height:auto;image-rendering:pixelated;background:#fff;border-radius:14px;padding:0}
+.tip{color:var(--mut);font-size:12.5px;text-align:center}
+.apc{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:start;margin-bottom:9px}
+.apc i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;flex:none}
+.apc b{display:block}
+.apc small{color:var(--mut);font-size:12.5px}
+.apc .tag{margin-inline-start:auto;font-size:11px;background:rgba(255,176,32,.2);color:var(--warn);border-radius:8px;padding:2px 7px;font-weight:700}
+.toast{position:fixed;z-index:80;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);inset-inline:0;margin:auto;width:max-content;max-width:88vw;background:#16171F;color:#fff;padding:11px 16px;border-radius:16px;font-size:14px;display:flex;gap:14px;align-items:center;opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s;pointer-events:none}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast button{color:var(--amb);font-weight:800}
+.sig{text-align:center;margin:24px 0 6px}
+.sig .lg{width:76px;height:76px;margin:0 auto 8px;display:block}
+.sig h1{margin:0;font-size:24px}
+.sig .ver{color:var(--mut);font-size:13px}
+.sig .md{margin-top:18px;font-weight:800;letter-spacing:2px;color:var(--b1);font-size:15px}
+.sig .ct2{margin-top:2px;color:var(--mut);font-size:13px}
+.sig .li{margin-top:6px;font-size:14.5px;direction:ltr;display:block;color:var(--ink);text-decoration:none}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5173F"/><stop offset="1" stop-color="#FF5A5F"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 24 24"><path d="M12 23s8-6.8 8-13.5a8 8 0 1 0-16 0C4 16.2 12 23 12 23z" fill="#fff"/><path d="M12 5.2l1.9 4.2 4.2 1.9-4.2 1.9L12 17.4l-1.9-4.2L5.9 11.3l4.2-1.9z" fill="#E5173F"/></symbol>
+  <symbol id="logo2" viewBox="0 0 24 24"><path d="M12 23s8-6.8 8-13.5a8 8 0 1 0-16 0C4 16.2 12 23 12 23z" fill="url(#lg)"/><path d="M12 5.2l1.9 4.2 4.2 1.9-4.2 1.9L12 17.4l-1.9-4.2L5.9 11.3l4.2-1.9z" fill="#fff"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-starf" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-tack" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></symbol>
+  <symbol id="i-tackf" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z" fill="currentColor"/><path d="M12 14v7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+</svg>
+
+<div id="home">
+  <header class="hdr">
+    <svg class="ct" viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.3">
+      <path d="M-20 170C60 130 120 190 200 150S340 110 430 160"/><path d="M-20 145C60 105 120 165 200 125S340 85 430 135"/>
+      <path d="M-20 120C60 80 120 140 200 100S340 60 430 110"/><path d="M-20 195C60 155 120 215 200 175S340 135 430 185"/>
+      <path d="M-20 95C60 55 120 115 200 75S340 35 430 85"/><path d="M-20 220C60 180 120 240 200 200S340 160 430 210"/>
+      <path d="M-20 70C60 30 120 90 200 50S340 10 430 60"/>
+    </svg>
+    <div class="bar">
+      <div class="logo"><svg viewBox="0 0 24 24"><use href="#logo"/></svg>MD Pins</div>
+      <div class="sp"></div>
+      <button class="ib" id="bTheme" aria-label="الوضع الليلي"><svg class="i"><use href="#i-moon"/></svg></button>
+      <button class="ib" id="bSet" aria-label="الإعدادات"><svg class="i"><use href="#i-gear"/></svg></button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </header>
+  <div class="hero">
+    <button class="go" id="bGo" aria-label="موقعي الآن"><svg class="i"><use href="#i-target"/></svg></button>
+    <b>موقعي الآن</b>
+    <small>حفظ سريع بأعلى دقة ممكنة</small>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <button class="stat" id="sAll"><span class="ico"><svg class="i"><use href="#i-pin"/></svg></span><span><span class="n" id="nAll">0</span><small>دبوس</small></span></button>
+      <button class="stat f" id="sFav"><span class="ico"><svg class="i"><use href="#i-starf"/></svg></span><span><span class="n" id="nFav">0</span><small>مفضلة</small></span></button>
+    </div>
+    <button class="add" id="bAdd"><svg class="i"><use href="#i-plus"/></svg>إضافة بإحداثيات أو Plus Code</button>
+    <div id="banner"></div>
+    <div class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="بحث بالاسم أو المدينة" autocomplete="off"><button class="sortb" id="bSort">الأقرب</button></div>
+    <div class="chips" id="chips"></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<div id="layers"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* MD Pins - Plus Code (Open Location Code) + helpers. Works offline. */
+var MDOlc = (function () {
+  'use strict';
+  var ALPHA = '23456789CFGHJMPQRVWX';
+  var SEP = '+';
+  var SEP_POS = 8;
+
+  function idx(c) { return ALPHA.indexOf(c); }
+
+  function clipLat(lat) { return Math.min(90, Math.max(-90, lat)); }
+  function normLng(lng) {
+    while (lng < -180) lng += 360;
+    while (lng >= 180) lng -= 360;
+    return lng;
+  }
+
+  // codeLength: 10 or 11 (11 = about 3 m precision)
+  function encode(lat, lng, codeLength) {
+    codeLength = codeLength || 11;
+    lat = clipLat(lat);
+    lng = normLng(lng);
+    var latVal = Math.floor((lat + 90) * 25000000 + 1e-6);
+    var lngVal = Math.floor((lng + 180) * 8192000 + 1e-6);
+    var maxLat = 180 * 25000000 - 1;
+    if (latVal > maxLat) latVal = maxLat;
+    if (latVal < 0) latVal = 0;
+    var code = '';
+    var i;
+    for (i = 0; i < 5; i++) {
+      var r = latVal % 5, c = lngVal % 4;
+      code = ALPHA.charAt(r * 4 + c) + code;
+      latVal = Math.floor(latVal / 5);
+      lngVal = Math.floor(lngVal / 4);
+    }
+    for (i = 0; i < 5; i++) {
+      code = ALPHA.charAt(lngVal % 20) + code;
+      code = ALPHA.charAt(latVal % 20) + code;
+      latVal = Math.floor(latVal / 20);
+      lngVal = Math.floor(lngVal / 20);
+    }
+    code = code.slice(0, Math.min(15, Math.max(10, codeLength)));
+    return code.slice(0, SEP_POS) + SEP + code.slice(SEP_POS);
+  }
+
+  function clean(code) {
+    return String(code || '').replace(/\s+/g, '').toUpperCase();
+  }
+
+  function isValid(code) {
+    code = clean(code);
+    if (!code) return false;
+    var p = code.indexOf(SEP);
+    if (p < 0 || p !== code.lastIndexOf(SEP)) return false;
+    if (p > SEP_POS || p % 2 === 1) return false;
+    if (code.length === 1) return false;
+    if (p === SEP_POS && code.length - p - 1 === 1) return false; // one digit after + is invalid
+    if (code.length - p - 1 === 1) return false;
+    var body = code.replace(SEP, '');
+    for (var i = 0; i < body.length; i++) if (idx(body.charAt(i)) < 0) return false;
+    if (p === SEP_POS) {
+      if (idx(body.charAt(0)) > 8) return false;
+      if (idx(body.charAt(1)) > 17) return false;
+    }
+    return true;
+  }
+  function isFull(code) {
+    code = clean(code);
+    return isValid(code) && code.indexOf(SEP) === SEP_POS;
+  }
+  function isShort(code) {
+    code = clean(code);
+    return isValid(code) && code.indexOf(SEP) < SEP_POS;
+  }
+
+  function decode(code) {
+    code = clean(code);
+    if (!isFull(code)) return null;
+    var body = code.replace(SEP, '').replace(/0+$/, '');
+    var latInt = 0, lngInt = 0, i;
+    var pairs = Math.min(body.length, 10);
+    for (i = 0; i < 10; i += 2) {
+      latInt = latInt * 20 + (i < pairs ? idx(body.charAt(i)) : 0);
+      lngInt = lngInt * 20 + (i + 1 < pairs ? idx(body.charAt(i + 1)) : 0);
+    }
+    var lat = latInt / 8000 - 90;
+    var lng = lngInt / 8000 - 180;
+    var latH = 1 / 8000, lngW = 1 / 8000;
+    if (body.length > 10) {
+      var g = Math.min(body.length, 15) - 10;
+      for (i = 0; i < g; i++) {
+        var v = idx(body.charAt(10 + i));
+        var row = Math.floor(v / 4), col = v % 4;
+        latH /= 5; lngW /= 4;
+        lat += row * latH;
+        lng += col * lngW;
+      }
+    }
+    return {
+      lat: lat + latH / 2,
+      lng: lng + lngW / 2,
+      latLo: lat, lngLo: lng, latHi: lat + latH, lngHi: lng + lngW
+    };
+  }
+
+  // Recover a short code ("5XXX+XX") from a reference point (nearest match).
+  function recover(shortCode, refLat, refLng) {
+    shortCode = clean(shortCode);
+    if (isFull(shortCode)) return decode(shortCode);
+    if (!isShort(shortCode)) return null;
+    refLat = clipLat(refLat); refLng = normLng(refLng);
+    var padding = SEP_POS - shortCode.indexOf(SEP);
+    var resolution = Math.pow(20, 2 - padding / 2);
+    var half = resolution / 2;
+    var prefix = encode(refLat, refLng).replace(SEP, '').slice(0, padding);
+    var d = decode(prefix + shortCode);
+    if (!d) return null;
+    var cLat = d.lat, cLng = d.lng;
+    if (refLat + half < cLat && cLat - resolution >= -90) cLat -= resolution;
+    else if (refLat - half > cLat && cLat + resolution < 90) cLat += resolution;
+    if (refLng + half < cLng) cLng -= resolution;
+    else if (refLng - half > cLng) cLng += resolution;
+    return { lat: cLat, lng: normLng(cLng) };
+  }
+
+  // Find a plus code token inside free text.
+  function findInText(text) {
+    var m = String(text || '').toUpperCase().match(/[2-9CFGHJMPQRVWX]{2,8}\+[2-9CFGHJMPQRVWX]{2,7}/);
+    if (m && isValid(m[0])) return m[0];
+    return null;
+  }
+
+  return { encode: encode, decode: decode, recover: recover, isValid: isValid, isFull: isFull, isShort: isShort, findInText: findInText, clean: clean };
+})();
+
+/* Embedded cities: [arabic, english, country, lat, lon] - Iraq + neighbours. Used offline only as an approximate nearest-city hint. */
+var MD_COUNTRIES = { IQ: 'العراق', TR: 'تركيا', IR: 'إيران', KW: 'الكويت', SA: 'السعودية', JO: 'الأردن', SY: 'سوريا' };
+var MD_CITIES = [
+  // Iraq
+  ['بغداد','Baghdad','IQ',33.3152,44.3661],['البصرة','Basra','IQ',30.5085,47.7835],['الموصل','Mosul','IQ',36.34,43.13],
+  ['أربيل','Erbil','IQ',36.19,44.01],['السليمانية','Sulaymaniyah','IQ',35.56,45.43],['كركوك','Kirkuk','IQ',35.47,44.39],
+  ['النجف','Najaf','IQ',32.0,44.34],['كربلاء','Karbala','IQ',32.62,44.02],['الحلة','Hillah','IQ',32.48,44.42],
+  ['الناصرية','Nasiriyah','IQ',31.04,46.26],['العمارة','Amarah','IQ',31.84,47.14],['الكوت','Kut','IQ',32.51,45.82],
+  ['الديوانية','Diwaniyah','IQ',31.99,44.93],['السماوة','Samawah','IQ',31.31,45.28],['الرمادي','Ramadi','IQ',33.42,43.3],
+  ['الفلوجة','Fallujah','IQ',33.35,43.78],['تكريت','Tikrit','IQ',34.61,43.68],['سامراء','Samarra','IQ',34.2,43.87],
+  ['بعقوبة','Baqubah','IQ',33.75,44.64],['دهوك','Duhok','IQ',36.87,42.99],['حلبجة','Halabja','IQ',35.18,45.99],
+  ['زاخو','Zakho','IQ',37.14,42.68],['سنجار','Sinjar','IQ',36.32,41.88],['تلعفر','Tal Afar','IQ',36.38,42.45],
+  ['هيت','Hit','IQ',33.64,42.83],['حديثة','Haditha','IQ',34.14,42.38],['الرطبة','Rutba','IQ',33.03,40.29],
+  ['القائم','Qaim','IQ',34.39,41.03],['عانة','Ana','IQ',34.46,41.96],['راوة','Rawa','IQ',34.48,41.91],
+  ['خانقين','Khanaqin','IQ',34.35,45.39],['كلار','Kalar','IQ',34.63,45.32],['جمجمال','Chamchamal','IQ',35.53,44.83],
+  ['كويسنجق','Koya','IQ',36.08,44.63],['سوران','Soran','IQ',36.65,44.55],['عقرة','Akre','IQ',36.74,43.89],
+  ['العمادية','Amedi','IQ',37.09,43.49],['الزبير','Zubair','IQ',30.39,47.71],['الفاو','Faw','IQ',29.98,48.48],
+  ['أم قصر','Umm Qasr','IQ',30.03,47.93],['أبو الخصيب','Abu Al-Khaseeb','IQ',30.44,47.98],['القرنة','Qurna','IQ',31.01,47.43],
+  ['سوق الشيوخ','Suq al-Shuyukh','IQ',30.88,46.64],['الشطرة','Shatra','IQ',31.41,46.17],['الرميثة','Rumaitha','IQ',31.52,45.2],
+  ['المحمودية','Mahmudiyah','IQ',33.06,44.36],['المسيب','Musayyib','IQ',32.78,44.29],['الكوفة','Kufa','IQ',32.03,44.4],
+  ['أبو غريب','Abu Ghraib','IQ',33.3,44.18],['طوزخورماتو','Tuz Khurmatu','IQ',34.88,44.64],['الحويجة','Hawija','IQ',35.32,43.77],
+  ['الشرقاط','Shirqat','IQ',35.52,43.26],['بيجي','Baiji','IQ',34.93,43.49],['بلد','Balad','IQ',34.01,44.15],
+  ['المندلي','Mandali','IQ',33.75,45.55],['بدرة','Badra','IQ',33.1,45.95],['العزيزية','Aziziyah','IQ',32.91,45.07],
+  ['الهندية','Hindiyah','IQ',32.53,44.23],['عين التمر','Ain al-Tamr','IQ',32.6,43.97],['النخيب','Nukhaib','IQ',32.03,42.25],
+  ['الحي','Hay','IQ',32.17,46.05],['علي الغربي','Ali Al-Gharbi','IQ',32.46,46.69],['الشامية','Shamiya','IQ',31.93,44.6],
+  ['الصويرة','Suwayra','IQ',33.01,44.78],['خور الزبير','Khor Al-Zubair','IQ',30.19,47.88],['الدجيل','Dujail','IQ',33.85,44.24],
+  ['التاجي','Taji','IQ',33.54,44.26],['اليوسفية','Yusufiyah','IQ',33.04,44.3],['القيارة','Qayyarah','IQ',35.82,43.28],
+  ['مخمور','Makhmur','IQ',35.78,43.58],['شقلاوة','Shaqlawa','IQ',36.4,44.34],['رانية','Ranya','IQ',36.25,44.88],
+  ['بنجوين','Penjwen','IQ',35.62,45.95],['دربندخان','Darbandikhan','IQ',35.11,45.7],['السعدية','Saadiya','IQ',34.19,45.1],
+  // Turkey
+  ['إسطنبول','Istanbul','TR',41.01,28.98],['أنقرة','Ankara','TR',39.93,32.86],['إزمير','Izmir','TR',38.42,27.14],
+  ['أضنة','Adana','TR',37.0,35.32],['غازي عنتاب','Gaziantep','TR',37.07,37.38],['أورفا','Sanliurfa','TR',37.16,38.79],
+  ['ديار بكر','Diyarbakir','TR',37.91,40.24],['ماردين','Mardin','TR',37.31,40.74],['باتمان','Batman','TR',37.89,41.13],
+  ['وان','Van','TR',38.49,43.38],['حكاري','Hakkari','TR',37.58,43.74],['شرناق','Sirnak','TR',37.52,42.46],
+  ['سعرت','Siirt','TR',37.93,41.94],['مرسين','Mersin','TR',36.8,34.64],['أنطاليا','Antalya','TR',36.9,30.7],
+  ['بورصة','Bursa','TR',40.18,29.06],['قونية','Konya','TR',37.87,32.48],['قيصري','Kayseri','TR',38.73,35.49],
+  ['طرابزون','Trabzon','TR',41.0,39.72],['أرضروم','Erzurum','TR',39.9,41.27],['ملاطية','Malatya','TR',38.35,38.31],
+  ['أنطاكية','Antakya','TR',36.2,36.16],['كهرمان مرعش','Kahramanmaras','TR',37.58,36.94],['سامسون','Samsun','TR',41.29,36.33],
+  ['إيلازيغ','Elazig','TR',38.67,39.22],['جزرة','Cizre','TR',37.33,42.19],['يوكسكوفا','Yuksekova','TR',37.57,44.28],
+  // Iran
+  ['طهران','Tehran','IR',35.69,51.39],['مشهد','Mashhad','IR',36.3,59.6],['أصفهان','Isfahan','IR',32.65,51.67],
+  ['شيراز','Shiraz','IR',29.59,52.58],['تبريز','Tabriz','IR',38.08,46.29],['قم','Qom','IR',34.64,50.88],
+  ['الأهواز','Ahvaz','IR',31.32,48.67],['كرمانشاه','Kermanshah','IR',34.31,47.07],['أرومية','Urmia','IR',37.55,45.08],
+  ['رشت','Rasht','IR',37.28,49.58],['عبادان','Abadan','IR',30.34,48.3],['المحمرة','Khorramshahr','IR',30.43,48.19],
+  ['إيلام','Ilam','IR',33.64,46.42],['خرم آباد','Khorramabad','IR',33.49,48.35],['سنندج','Sanandaj','IR',35.31,46.99],
+  ['بندر عباس','Bandar Abbas','IR',27.18,56.27],['زاهدان','Zahedan','IR',29.5,60.86],['كرمان','Kerman','IR',30.28,57.08],
+  ['يزد','Yazd','IR',31.9,54.37],['أراك','Arak','IR',34.09,49.69],['همدان','Hamadan','IR',34.8,48.51],
+  ['قصر شيرين','Qasr-e Shirin','IR',34.51,45.58],['مهران','Mehran','IR',33.12,46.17],['بوشهر','Bushehr','IR',28.97,50.84],
+  ['أردبيل','Ardabil','IR',38.25,48.3],['زنجان','Zanjan','IR',36.68,48.48],['كرج','Karaj','IR',35.83,50.99],
+  ['دزفول','Dezful','IR',32.38,48.4],['بندر الإمام الخميني','Bandar Imam Khomeini','IR',30.43,49.08],['بيرانشهر','Piranshahr','IR',36.7,45.14],
+  ['مهاباد','Mahabad','IR',36.76,45.72],['مريوان','Marivan','IR',35.52,46.18],['سقز','Saqqez','IR',36.25,46.27],
+  ['بانه','Baneh','IR',35.99,45.89],
+  // Kuwait
+  ['مدينة الكويت','Kuwait City','KW',29.38,47.99],['الجهراء','Jahra','KW',29.34,47.68],['حولي','Hawalli','KW',29.33,48.03],
+  ['السالمية','Salmiya','KW',29.33,48.07],['الأحمدي','Ahmadi','KW',29.08,48.08],['الفحيحيل','Fahaheel','KW',29.08,48.13],
+  ['صباح السالم','Sabah Al-Salem','KW',29.26,48.06],['الفروانية','Farwaniya','KW',29.28,47.96],
+  // Saudi Arabia
+  ['الرياض','Riyadh','SA',24.71,46.68],['جدة','Jeddah','SA',21.54,39.17],['مكة المكرمة','Mecca','SA',21.39,39.86],
+  ['المدينة المنورة','Medina','SA',24.47,39.61],['الدمام','Dammam','SA',26.43,50.1],['الخبر','Khobar','SA',26.28,50.21],
+  ['الظهران','Dhahran','SA',26.29,50.11],['حفر الباطن','Hafar Al-Batin','SA',28.43,45.97],['عرعر','Arar','SA',30.97,41.02],
+  ['رفحاء','Rafha','SA',29.62,43.5],['سكاكا','Sakaka','SA',29.97,40.21],['تبوك','Tabuk','SA',28.38,36.57],
+  ['حائل','Hail','SA',27.52,41.7],['بريدة','Buraydah','SA',26.33,43.97],['أبها','Abha','SA',18.22,42.51],
+  ['جازان','Jizan','SA',16.89,42.55],['نجران','Najran','SA',17.49,44.13],['الطائف','Taif','SA',21.27,40.42],
+  ['ينبع','Yanbu','SA',24.09,38.06],['الجبيل','Jubail','SA',27.01,49.66],['الهفوف','Hofuf','SA',25.38,49.59],
+  ['القيصومة','Qaisumah','SA',28.31,46.13],['طريف','Turaif','SA',31.67,38.66],['الخفجي','Khafji','SA',28.43,48.49],
+  // Jordan
+  ['عمّان','Amman','JO',31.95,35.93],['الزرقاء','Zarqa','JO',32.07,36.09],['إربد','Irbid','JO',32.56,35.85],
+  ['العقبة','Aqaba','JO',29.53,35.01],['المفرق','Mafraq','JO',32.34,36.21],['الكرك','Karak','JO',31.18,35.7],
+  ['معان','Maan','JO',30.19,35.73],['جرش','Jerash','JO',32.27,35.9],['السلط','Salt','JO',32.04,35.73],
+  ['الطفيلة','Tafilah','JO',30.84,35.6],['الرويشد','Ruwaished','JO',32.51,38.2],['مادبا','Madaba','JO',31.72,35.79],
+  ['عجلون','Ajloun','JO',32.33,35.75],
+  // Syria
+  ['دمشق','Damascus','SY',33.51,36.29],['حلب','Aleppo','SY',36.2,37.16],['حمص','Homs','SY',34.73,36.72],
+  ['اللاذقية','Latakia','SY',35.52,35.79],['حماة','Hama','SY',35.13,36.75],['الرقة','Raqqa','SY',35.95,39.01],
+  ['دير الزور','Deir ez-Zor','SY',35.34,40.14],['الحسكة','Hasakah','SY',36.5,40.75],['القامشلي','Qamishli','SY',37.05,41.23],
+  ['طرطوس','Tartus','SY',34.89,35.89],['درعا','Daraa','SY',32.62,36.1],['السويداء','As-Suwayda','SY',32.71,36.57],
+  ['إدلب','Idlib','SY',35.93,36.63],['البوكمال','Abu Kamal','SY',34.45,40.92],['كوباني','Kobani','SY',36.89,38.35],
+  ['تدمر','Palmyra','SY',34.56,38.27],['منبج','Manbij','SY',36.53,37.95],['الطبقة','Tabqa','SY',35.84,38.55],
+  ['رأس العين','Ras al-Ayn','SY',36.85,40.07]
+];
+
+/* MD Pins core: coordinates parsing, distance, nearest city, Arabic search normalisation, ge0 (maps.me) code, QR generator. Pure functions, offline. */
+var MDCore = (function () {
+  'use strict';
+  var O = MDOlc;
+  var CITIES = MD_CITIES;
+  var COUNTRIES = MD_COUNTRIES;
+
+  /* ---------- text helpers ---------- */
+  function digitsToAscii(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x660); })
+      .replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x6F0); })
+      .replace(/\u066B/g, '.').replace(/[\u060C\u061B]/g, ',');
+  }
+  function norm(s) {
+    return digitsToAscii(s).toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+      .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  /* ---------- geometry ---------- */
+  function haversine(lat1, lon1, lat2, lon2) {
+    var R = 6371008.8, rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+  function fmtDist(m) {
+    if (m == null || isNaN(m)) return '';
+    if (m < 1000) return Math.round(m) + ' م';
+    if (m < 100000) return (m / 1000).toFixed(1).replace(/\.0$/, '') + ' كم';
+    return Math.round(m / 1000) + ' كم';
+  }
+  function fmtCoord(lat, lon) { return lat.toFixed(6) + ', ' + lon.toFixed(6); }
+  function r7(x) { return Math.round(x * 1e7) / 1e7; }
+
+  // nearest embedded city (offline hint)
+  function nearestCity(lat, lon) {
+    var best = null, bd = Infinity;
+    for (var i = 0; i < CITIES.length; i++) {
+      var c = CITIES[i];
+      var dLat = Math.abs(c[3] - lat);
+      if (dLat > 5 && bd < 600000) continue;
+      var d = haversine(lat, lon, c[3], c[4]);
+      if (d < bd) { bd = d; best = c; }
+    }
+    if (!best) return null;
+    return { ar: best[0], en: best[1], cc: best[2], country: COUNTRIES[best[2]] || '', dist: bd, lat: best[3], lon: best[4] };
+  }
+  function findCityInText(text) {
+    var t = norm(text);
+    if (!t) return null;
+    var best = null;
+    for (var i = 0; i < CITIES.length; i++) {
+      var c = CITIES[i];
+      var a = norm(c[0]), e = c[1].toLowerCase();
+      if ((a && t.indexOf(a) >= 0) || (e && t.indexOf(e) >= 0)) {
+        if (!best || a.length > norm(best[0]).length) best = c;
+      }
+    }
+    return best ? { lat: best[3], lon: best[4], name: best[0] } : null;
+  }
+
+  /* ---------- parsing coordinates / plus codes / links ---------- */
+  function validLL(lat, lon) {
+    return isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+  }
+  function dmsToDec(d, m, s, h) {
+    var v = Math.abs(parseFloat(d)) + (parseFloat(m || 0) / 60) + (parseFloat(s || 0) / 3600);
+    h = (h || '').toUpperCase();
+    if (h === 'S' || h === 'W' || parseFloat(d) < 0) v = -v;
+    return v;
+  }
+
+  /**
+   * smartParse(text, opts) -> {lat, lon, kind, plus?} | {err, ...}
+   * opts.ref = {lat, lon} reference for short plus codes
+   */
+  function smartParse(text, opts) {
+    opts = opts || {};
+    var raw = digitsToAscii(text).trim();
+    if (!raw) return { err: 'empty' };
+
+    // 1) Plus Code
+    var pc = O.findInText(raw);
+    if (pc) {
+      if (O.isFull(pc)) {
+        var d = O.decode(pc);
+        return { lat: r7(d.lat), lon: r7(d.lng), kind: 'plus', plus: pc };
+      }
+      var ref = null;
+      var rest = raw.toUpperCase().replace(pc, ' ');
+      var cityRef = findCityInText(rest);
+      if (cityRef) ref = cityRef;
+      else if (opts.ref && validLL(opts.ref.lat, opts.ref.lon)) ref = opts.ref;
+      if (!ref) return { err: 'short_need_ref', plus: pc };
+      var r = O.recover(pc, ref.lat, ref.lon);
+      if (!r) return { err: 'bad_plus' };
+      return { lat: r7(r.lat), lon: r7(r.lng), kind: 'plus-short', plus: pc };
+    }
+
+    // 2) DMS: 30°26'55.3"N 47°39'42.9"E
+    var dmsRe = /(-?\d{1,3})\s*[°º\s]\s*(\d{1,2})\s*['′’\s]\s*(\d{1,2}(?:\.\d+)?)?\s*["″”]?\s*([NSEW])/gi;
+    var found = [], m;
+    while ((m = dmsRe.exec(raw)) !== null) found.push(m);
+    if (found.length >= 2) {
+      var a = dmsToDec(found[0][1], found[0][2], found[0][3], found[0][4]);
+      var b = dmsToDec(found[1][1], found[1][2], found[1][3], found[1][4]);
+      var h1 = found[0][4].toUpperCase();
+      var lat1 = (h1 === 'N' || h1 === 'S') ? a : b;
+      var lon1 = (h1 === 'N' || h1 === 'S') ? b : a;
+      if (validLL(lat1, lon1)) return { lat: r7(lat1), lon: r7(lon1), kind: 'dms' };
+    }
+
+    // 3) decimal pair (also inside links)
+    var nums = raw.match(/-?\d{1,3}\.\d+/g);
+    var lat, lon;
+    if (nums && nums.length >= 2) { lat = parseFloat(nums[0]); lon = parseFloat(nums[1]); }
+    else {
+      var m2 = raw.match(/^\s*([NSns])?\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([NSns])?\s*[,;\s]\s*([EWew])?\s*(-?\d{1,3}(?:\.\d+)?)\s*°?\s*([EWew])?\s*$/);
+      if (!m2) return { err: 'unrecognized' };
+      lat = parseFloat(m2[2]); lon = parseFloat(m2[5]);
+    }
+    // hemisphere letters next to plain decimals
+    if (/(^|[\s\d°])S\b/i.test(raw) && !/[a-z]{2,}/i.test(raw.replace(/https?:\S+/gi, ''))) lat = -Math.abs(lat);
+    if (/(^|[\s\d°])W\b/i.test(raw) && !/[a-z]{2,}/i.test(raw.replace(/https?:\S+/gi, ''))) lon = -Math.abs(lon);
+    if (Math.abs(lat) > 90 && Math.abs(lon) <= 90) { var t = lat; lat = lon; lon = t; }
+    if (!validLL(lat, lon)) return { err: 'range' };
+    return { lat: r7(lat), lon: r7(lon), kind: /https?:|www\./i.test(raw) ? 'link' : 'coords' };
+  }
+
+  /* ---------- ge0 (maps.me short link) ---------- */
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function ge0Encode(lat, lon, zoom, nChars) {
+    nChars = nChars || 9; zoom = zoom == null ? 16 : zoom;
+    var bitsPer = 30, maxV = Math.pow(2, bitsPer) - 1;
+    var latI = Math.round((lat + 90) / 180 * maxV);
+    var lo = lon; while (lo < -180) lo += 360; while (lo >= 180) lo -= 360;
+    var lonI = Math.round((lo + 180) / 360 * maxV);
+    latI = Math.min(maxV, Math.max(0, latI)); lonI = Math.min(maxV, Math.max(0, lonI));
+    var out = B64.charAt(Math.max(0, Math.min(63, Math.round((zoom - 4) * 4))));
+    for (var i = 0; i < nChars; i++) {
+      var v = 0;
+      for (var k = 0; k < 3; k++) {
+        var bit = bitsPer - 1 - (i * 3 + k);
+        v = (v << 2) | (((latI >>> bit) & 1) << 1) | ((lonI >>> bit) & 1);
+      }
+      out += B64.charAt(v);
+    }
+    return out;
+  }
+  function ge0Decode(code) {
+    var n = code.length - 1, latI = 0, lonI = 0;
+    for (var i = 0; i < n; i++) {
+      var a = B64.indexOf(code.charAt(i + 1));
+      var l3 = (((a >> 5) & 1) << 2) | (((a >> 3) & 1) << 1) | ((a >> 1) & 1);
+      var o3 = (((a >> 4) & 1) << 2) | (((a >> 2) & 1) << 1) | (a & 1);
+      latI = (latI * 8) + l3; lonI = (lonI * 8) + o3;
+    }
+    var shift = 30 - n * 3;
+    var maxV = Math.pow(2, 30) - 1;
+    latI = latI * Math.pow(2, shift) + (shift > 0 ? Math.pow(2, shift - 1) : 0);
+    lonI = lonI * Math.pow(2, shift) + (shift > 0 ? Math.pow(2, shift - 1) : 0);
+    return { lat: latI / maxV * 180 - 90, lon: lonI / maxV * 360 - 180 };
+  }
+
+  /* ---------- QR code generator (byte mode, versions 1-10, ECC L/M) ---------- */
+  var ECC_PER_BLOCK = { L: [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18], M: [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26] };
+  var NUM_BLOCKS = { L: [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4], M: [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5] };
+  var FMT_BITS = { L: 1, M: 0 };
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== 'undefined') return Array.prototype.slice.call(new TextEncoder().encode(str));
+    var s = unescape(encodeURIComponent(str)), a = [];
+    for (var i = 0; i < s.length; i++) a.push(s.charCodeAt(i));
+    return a;
+  }
+  function rawModules(ver) {
+    var r = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) { var na = Math.floor(ver / 7) + 2; r -= (25 * na - 10) * na - 55; if (ver >= 7) r -= 36; }
+    return r;
+  }
+  function dataCodewords(ver, ecl) {
+    return Math.floor(rawModules(ver) / 8) - ECC_PER_BLOCK[ecl][ver] * NUM_BLOCKS[ecl][ver];
+  }
+  function gfMul(x, y) {
+    var z = 0;
+    for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+    return z;
+  }
+  function rsDivisor(deg) {
+    var res = [], i, j;
+    for (i = 0; i < deg - 1; i++) res.push(0);
+    res.push(1);
+    var root = 1;
+    for (i = 0; i < deg; i++) {
+      for (j = 0; j < deg; j++) { res[j] = gfMul(res[j], root); if (j + 1 < deg) res[j] ^= res[j + 1]; }
+      root = gfMul(root, 0x02);
+    }
+    return res;
+  }
+  function rsRemainder(data, div) {
+    var res = div.map(function () { return 0; });
+    data.forEach(function (b) {
+      var f = b ^ res.shift(); res.push(0);
+      div.forEach(function (c, i) { res[i] ^= gfMul(c, f); });
+    });
+    return res;
+  }
+  function addEcc(data, ver, ecl) {
+    var nb = NUM_BLOCKS[ecl][ver], eccLen = ECC_PER_BLOCK[ecl][ver];
+    var raw = Math.floor(rawModules(ver) / 8);
+    var nShort = nb - raw % nb, shortLen = Math.floor(raw / nb);
+    var blocks = [], div = rsDivisor(eccLen), k = 0, i;
+    for (i = 0; i < nb; i++) {
+      var dat = data.slice(k, k + shortLen - eccLen + (i < nShort ? 0 : 1));
+      k += dat.length;
+      var ecc = rsRemainder(dat, div);
+      if (i < nShort) dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    var out = [];
+    for (i = 0; i < blocks[0].length; i++) {
+      for (var j = 0; j < blocks.length; j++) {
+        if (i !== shortLen - eccLen || j >= nShort) out.push(blocks[j][i]);
+      }
+    }
+    return out;
+  }
+
+  function qr(text, eclPref) {
+    var bytes = utf8Bytes(text), ecl = eclPref || 'M', ver, i;
+    for (;;) {
+      for (ver = 1; ver <= 10; ver++) {
+        var cap = dataCodewords(ver, ecl) * 8;
+        var used = 4 + (ver <= 9 ? 8 : 16) + bytes.length * 8;
+        if (used <= cap) break;
+      }
+      if (ver <= 10) break;
+      if (ecl === 'M') { ecl = 'L'; continue; }
+      return null; // too long
+    }
+    var bits = [];
+    function put(val, len) { for (var b = len - 1; b >= 0; b--) bits.push((val >>> b) & 1); }
+    put(4, 4); put(bytes.length, ver <= 9 ? 8 : 16);
+    bytes.forEach(function (b) { put(b, 8); });
+    var capBits = dataCodewords(ver, ecl) * 8;
+    put(0, Math.min(4, capBits - bits.length));
+    put(0, (8 - bits.length % 8) % 8);
+    for (var pad = 0xEC; bits.length < capBits; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var data = [];
+    for (i = 0; i < bits.length; i += 8) {
+      var v = 0; for (var q = 0; q < 8; q++) v = (v << 1) | bits[i + q];
+      data.push(v);
+    }
+    var all = addEcc(data, ver, ecl);
+    var size = ver * 4 + 17, mod = [], isFn = [], x, y;
+    for (y = 0; y < size; y++) { mod.push(new Array(size).fill(false)); isFn.push(new Array(size).fill(false)); }
+    function setFn(px, py, dark) { mod[py][px] = !!dark; isFn[py][px] = true; }
+    for (i = 0; i < size; i++) { setFn(6, i, i % 2 === 0); setFn(i, 6, i % 2 === 0); }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var dist = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx + dx, yy = cy + dy;
+        if (xx >= 0 && xx < size && yy >= 0 && yy < size) setFn(xx, yy, dist !== 2 && dist !== 4);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var ap = [];
+    if (ver > 1) {
+      var na = Math.floor(ver / 7) + 2;
+      var step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2;
+      ap = [6];
+      for (var pos = size - 7; ap.length < na; pos -= step) ap.splice(1, 0, pos);
+    }
+    for (i = 0; i < ap.length; i++) for (var j = 0; j < ap.length; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === ap.length - 1) || (i === ap.length - 1 && j === 0)) continue;
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++)
+        setFn(ap[i] + dx2, ap[j] + dy2, Math.max(Math.abs(dx2), Math.abs(dy2)) !== 1);
+    }
+    function bit(x0, i0) { return ((x0 >>> i0) & 1) !== 0; }
+    function drawFormat(mask) {
+      var d = (FMT_BITS[ecl] << 3) | mask, rem = d, k2;
+      for (k2 = 0; k2 < 10; k2++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+      var bts = ((d << 10) | rem) ^ 0x5412;
+      for (k2 = 0; k2 <= 5; k2++) setFn(8, k2, bit(bts, k2));
+      setFn(8, 7, bit(bts, 6)); setFn(8, 8, bit(bts, 7)); setFn(7, 8, bit(bts, 8));
+      for (k2 = 9; k2 < 15; k2++) setFn(14 - k2, 8, bit(bts, k2));
+      for (k2 = 0; k2 < 8; k2++) setFn(size - 1 - k2, 8, bit(bts, k2));
+      for (k2 = 8; k2 < 15; k2++) setFn(8, size - 15 + k2, bit(bts, k2));
+      setFn(8, size - 8, true);
+    }
+    drawFormat(0);
+    if (ver >= 7) {
+      var rem2 = ver, k3;
+      for (k3 = 0; k3 < 12; k3++) rem2 = (rem2 << 1) ^ ((rem2 >>> 11) * 0x1F25);
+      var vb = (ver << 12) | rem2;
+      for (k3 = 0; k3 < 18; k3++) {
+        var bb = bit(vb, k3), a2 = size - 11 + k3 % 3, b2 = Math.floor(k3 / 3);
+        setFn(a2, b2, bb); setFn(b2, a2, bb);
+      }
+    }
+    // codewords
+    var bi = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var xx2 = right - jj, upward = ((right + 1) & 2) === 0, yy2 = upward ? size - 1 - vert : vert;
+          if (!isFn[yy2][xx2] && bi < all.length * 8) {
+            mod[yy2][xx2] = bit(all[bi >>> 3], 7 - (bi & 7)); bi++;
+          }
+        }
+      }
+    }
+    function applyMask(mk) {
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) {
+        var inv;
+        switch (mk) {
+          case 0: inv = (x + y) % 2 === 0; break;
+          case 1: inv = y % 2 === 0; break;
+          case 2: inv = x % 3 === 0; break;
+          case 3: inv = (x + y) % 3 === 0; break;
+          case 4: inv = (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0; break;
+          case 5: inv = x * y % 2 + x * y % 3 === 0; break;
+          case 6: inv = (x * y % 2 + x * y % 3) % 2 === 0; break;
+          default: inv = ((x + y) % 2 + x * y % 3) % 2 === 0;
+        }
+        if (inv && !isFn[y][x]) mod[y][x] = !mod[y][x];
+      }
+    }
+    function penalty() {
+      var p = 0, run, dark = 0, yy3, xx3;
+      for (yy3 = 0; yy3 < size; yy3++) {
+        run = 1;
+        for (xx3 = 1; xx3 < size; xx3++) {
+          if (mod[yy3][xx3] === mod[yy3][xx3 - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+        }
+      }
+      for (xx3 = 0; xx3 < size; xx3++) {
+        run = 1;
+        for (yy3 = 1; yy3 < size; yy3++) {
+          if (mod[yy3][xx3] === mod[yy3 - 1][xx3]) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else run = 1;
+        }
+      }
+      for (yy3 = 0; yy3 < size - 1; yy3++) for (xx3 = 0; xx3 < size - 1; xx3++) {
+        var c0 = mod[yy3][xx3];
+        if (c0 === mod[yy3][xx3 + 1] && c0 === mod[yy3 + 1][xx3] && c0 === mod[yy3 + 1][xx3 + 1]) p += 3;
+      }
+      for (yy3 = 0; yy3 < size; yy3++) for (xx3 = 0; xx3 < size; xx3++) if (mod[yy3][xx3]) dark++;
+      p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      return p;
+    }
+    var best = 0, bestP = Infinity;
+    for (var mk2 = 0; mk2 < 8; mk2++) {
+      applyMask(mk2); drawFormat(mk2);
+      var pp = penalty();
+      if (pp < bestP) { bestP = pp; best = mk2; }
+      applyMask(mk2);
+    }
+    applyMask(best); drawFormat(best);
+    return { size: size, modules: mod, version: ver, ecl: ecl };
+  }
+
+  // draw QR to a canvas (scale in px per module, quiet zone 4)
+  function qrToCanvas(canvas, q, px, fg, bg) {
+    var quiet = 4, n = q.size + quiet * 2;
+    canvas.width = canvas.height = n * px;
+    var g = canvas.getContext('2d');
+    g.fillStyle = bg || '#fff'; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.fillStyle = fg || '#000';
+    for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++)
+      if (q.modules[y][x]) g.fillRect((x + quiet) * px, (y + quiet) * px, px, px);
+  }
+
+  return {
+    digitsToAscii: digitsToAscii, norm: norm, haversine: haversine, fmtDist: fmtDist, fmtCoord: fmtCoord, r7: r7,
+    nearestCity: nearestCity, findCityInText: findCityInText, smartParse: smartParse, validLL: validLL,
+    ge0Encode: ge0Encode, ge0Decode: ge0Decode, qr: qr, qrToCanvas: qrToCanvas,
+    COUNTRIES: COUNTRIES, CITIES: CITIES
+  };
+})();
+
+/* MD Pins navigation library (shared by the app, p.html and exported pin pages).
+   Builds links that open a location in the navigation app the user picks. */
+var MDNav = (function () {
+  'use strict';
+  var GP = 'https://play.google.com/store/apps/details?id=';
+
+  var BUILTIN = [
+    { id: 'waze', name: 'Waze', color: '#2BB3E6', pkg: 'com.waze', desc: 'يبدأ المسار مباشرة' },
+    { id: 'gmaps', name: 'Google Maps', color: '#2E9E55', pkg: 'com.google.android.apps.maps', desc: 'يبدأ التوجيه مباشرة' },
+    { id: 'dahliz', name: 'دهليز', color: '#D4143A', pkg: 'com.ms.jaber.wain', desc: 'يفتح الموقع في دهليز' },
+    { id: 'mapsme', name: 'Maps.me', color: '#2F8F4E', pkg: 'com.mapswithme.maps.pro', desc: 'يعمل دون إنترنت' },
+    { id: 'geo', name: 'تطبيق آخر…', color: '#6B6F7E', pkg: '', desc: 'قائمة بكل تطبيقات هاتفك' }
+  ];
+
+  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function ge0(lat, lon, zoom) {
+    var bitsPer = 30, maxV = Math.pow(2, bitsPer) - 1;
+    var latI = Math.round((lat + 90) / 180 * maxV);
+    var lo = lon; while (lo < -180) lo += 360; while (lo >= 180) lo -= 360;
+    var lonI = Math.round((lo + 180) / 360 * maxV);
+    latI = Math.min(maxV, Math.max(0, latI)); lonI = Math.min(maxV, Math.max(0, lonI));
+    var out = B64.charAt(Math.max(0, Math.min(63, Math.round(((zoom || 16) - 4) * 4))));
+    for (var i = 0; i < 9; i++) {
+      var v = 0;
+      for (var k = 0; k < 3; k++) {
+        var bit = bitsPer - 1 - (i * 3 + k);
+        v = (v << 2) | (((latI >>> bit) & 1) << 1) | ((lonI >>> bit) & 1);
+      }
+      out += B64.charAt(v);
+    }
+    return out;
+  }
+
+  function enc(s) { return encodeURIComponent(s == null ? '' : s); }
+  function ll(p) { return p.lat.toFixed(7).replace(/0+$/, '').replace(/\.$/, '') + ',' + p.lon.toFixed(7).replace(/0+$/, '').replace(/\.$/, ''); }
+  function num(x) { return String(parseFloat(x.toFixed(7))); }
+  function isAndroid() { return typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || ''); }
+
+  function intent(host, scheme, pkg, fallback) {
+    return 'intent://' + host + '#Intent;scheme=' + scheme + (pkg ? ';package=' + pkg : '') +
+      (fallback ? ';S.browser_fallback_url=' + enc(fallback) : '') + ';end';
+  }
+
+  function fill(tpl, p) {
+    return String(tpl)
+      .replace(/\{lat\}/g, num(p.lat)).replace(/\{lon\}/g, num(p.lon))
+      .replace(/\{latlon\}/g, num(p.lat) + ',' + num(p.lon))
+      .replace(/\{name\}/g, enc(p.name || ''))
+      .replace(/\{plus\}/g, enc(p.plus || ''));
+  }
+
+  // Returns { url, web } : url = what we navigate to, web = plain https alternative for non-Android
+  function build(app, p) {
+    var lat = num(p.lat), lon = num(p.lon), name = p.name || '';
+    var u, web, a = isAndroid();
+    switch (app.id) {
+      case 'waze':
+        web = 'https://waze.com/ul?ll=' + lat + ',' + lon + '&navigate=yes';
+        u = a ? intent('waze.com/ul?ll=' + lat + ',' + lon + '&navigate=yes', 'https', 'com.waze', web) : web;
+        break;
+      case 'gmaps':
+        web = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon + '&travelmode=driving&dir_action=navigate';
+        u = a ? intent('www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon + '&travelmode=driving&dir_action=navigate',
+          'https', 'com.google.android.apps.maps', web) : web;
+        break;
+      case 'dahliz':
+        web = 'https://dahliz.app/p?lat=' + lat + '&lon=' + lon + '&n=' + enc(name);
+        u = a ? intent('dahliz.app/p?lat=' + lat + '&lon=' + lon + '&n=' + enc(name), 'https', 'com.ms.jaber.wain', web) : web;
+        break;
+      case 'mapsme':
+        web = 'https://maps.me/link/ge0/' + ge0(p.lat, p.lon, 16) + '/' + enc(String(name).replace(/\s+/g, '_'));
+        u = a ? intent('maps.me/link/ge0/' + ge0(p.lat, p.lon, 16) + '/' + enc(String(name).replace(/\s+/g, '_')),
+          'https', 'com.mapswithme.maps.pro', web) : web;
+        break;
+      case 'geo':
+        web = 'https://maps.google.com/?q=' + lat + ',' + lon;
+        u = a ? 'geo:' + lat + ',' + lon + '?q=' + lat + ',' + lon + '(' + enc(name) + ')' : web;
+        break;
+      default: // custom app with a user template
+        u = fill(app.tpl || '', p);
+        web = u;
+    }
+    return { url: u, web: web };
+  }
+
+  function open(app, p) {
+    var r = build(app, p);
+    if (!r.url) return false;
+    if (/^https?:/i.test(r.url) && !isAndroid()) { window.open(r.url, '_blank'); }
+    else { window.location.href = r.url; }
+    return true;
+  }
+
+  function googleLink(p) { return 'https://maps.google.com/?q=' + ll(p); }
+
+  function pageLink(base, p, maxName) {
+    var n = (p.name || '').trim();
+    if (maxName != null && n.length > maxName) n = n.slice(0, maxName);
+    var u = base + 'p.html?lat=' + num(p.lat) + '&lon=' + num(p.lon);
+    if (n) u += '&n=' + enc(n);
+    return u;
+  }
+
+  return { BUILTIN: BUILTIN, build: build, open: open, fill: fill, googleLink: googleLink, pageLink: pageLink, ge0: ge0, isAndroid: isAndroid, GP: GP };
+})();
+
+var VIEWER_TPL = "\u003c!DOCTYPE html>\n\u003chtml lang=\"ar\" dir=\"rtl\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n\u003cmeta name=\"theme-color\" content=\"#E5173F\">\n\u003cmeta property=\"og:title\" content=\"موقع محفوظ — MD Pins\">\n\u003cmeta property=\"og:description\" content=\"افتح الموقع بأي برنامج توجيه تختاره\">\n\u003ctitle>MD Pins — موقع\u003c/title>\n\u003cstyle>\n:root{--bg:#F5F5F8;--card:#fff;--ink:#16171F;--mut:#6B6F7E;--line:#E7E8EE;--b1:#E5173F;--b2:#FF5A5F;--amb:#FFB020}\n@media (prefers-color-scheme:dark){:root{--bg:#0E0F14;--card:#181A23;--ink:#F2F3F7;--mut:#9A9FB1;--line:#262936}}\n*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}\nhtml,body{margin:0}\nbody{background:var(--bg);color:var(--ink);font-family:\"Noto Sans Arabic\",\"Segoe UI\",Tahoma,system-ui,sans-serif;min-height:100vh;line-height:1.5}\n.top{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;padding:22px 18px 54px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}\n.top svg.ct{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}\n.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;opacity:.95;position:relative}\n.brand svg{width:22px;height:22px}\nh1{margin:14px 0 2px;font-size:24px;line-height:1.3;position:relative;word-break:break-word}\n.sub{font-size:13px;opacity:.92;position:relative}\n.wrap{max-width:560px;margin:-34px auto 0;padding:0 14px 30px;position:relative}\n.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 14px;margin-bottom:12px}\n.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}\n.row:last-child{border-bottom:0}\n.row .k{color:var(--mut);font-size:12px;min-width:74px}\n.row .v{flex:1;font-weight:600;word-break:break-word}\n.ltr{direction:ltr;text-align:right;unicode-bidi:plaintext;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}\n.cp{border:0;background:var(--bg);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}\n.photo{display:block;width:100%;border-radius:14px;margin:10px 0}\nh2{font-size:15px;margin:16px 4px 8px}\n.apps{display:grid;gap:9px}\n.app{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:inherit;text-align:start;cursor:pointer}\n.app:active{transform:scale(.99)}\n.app i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;flex:none}\n.app b{display:block;font-size:15px}\n.app small{color:var(--mut);font-size:12px}\n.app svg{width:20px;height:20px;margin-inline-start:auto;color:var(--mut);flex:none}\n.two{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}\n.btn{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line)}\n.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:22px}\n.foot b{color:var(--b1)}\n.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#16171F;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}\n.toast.on{opacity:1}\n.err{padding:30px 10px;text-align:center;color:var(--mut)}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003cdiv class=\"top\">\n  \u003csvg class=\"ct\" viewBox=\"0 0 400 200\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\">\n    \u003cpath d=\"M-20 150C60 110 120 170 200 130S340 90 430 140\"/>\u003cpath d=\"M-20 125C60 85 120 145 200 105S340 65 430 115\"/>\n    \u003cpath d=\"M-20 100C60 60 120 120 200 80S340 40 430 90\"/>\u003cpath d=\"M-20 175C60 135 120 195 200 155S340 115 430 165\"/>\n    \u003cpath d=\"M-20 75C60 35 120 95 200 55S340 15 430 65\"/>\n  \u003c/svg>\n  \u003cdiv class=\"brand\">\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\"/>\u003ccircle cx=\"12\" cy=\"10\" r=\"2.6\"/>\u003c/svg>MD Pins\u003c/div>\n  \u003ch1 id=\"nm\">…\u003c/h1>\n  \u003cdiv class=\"sub\" id=\"sb\">\u003c/div>\n\u003c/div>\n\u003cdiv class=\"wrap\" id=\"app\">\u003c/div>\n\u003cdiv class=\"toast\" id=\"ts\">\u003c/div>\n\u003cscript>\n/* MD Pins - Plus Code (Open Location Code) + helpers. Works offline. */\nvar MDOlc = (function () {\n  'use strict';\n  var ALPHA = '23456789CFGHJMPQRVWX';\n  var SEP = '+';\n  var SEP_POS = 8;\n\n  function idx(c) { return ALPHA.indexOf(c); }\n\n  function clipLat(lat) { return Math.min(90, Math.max(-90, lat)); }\n  function normLng(lng) {\n    while (lng \u003c -180) lng += 360;\n    while (lng >= 180) lng -= 360;\n    return lng;\n  }\n\n  // codeLength: 10 or 11 (11 = about 3 m precision)\n  function encode(lat, lng, codeLength) {\n    codeLength = codeLength || 11;\n    lat = clipLat(lat);\n    lng = normLng(lng);\n    var latVal = Math.floor((lat + 90) * 25000000 + 1e-6);\n    var lngVal = Math.floor((lng + 180) * 8192000 + 1e-6);\n    var maxLat = 180 * 25000000 - 1;\n    if (latVal > maxLat) latVal = maxLat;\n    if (latVal \u003c 0) latVal = 0;\n    var code = '';\n    var i;\n    for (i = 0; i \u003c 5; i++) {\n      var r = latVal % 5, c = lngVal % 4;\n      code = ALPHA.charAt(r * 4 + c) + code;\n      latVal = Math.floor(latVal / 5);\n      lngVal = Math.floor(lngVal / 4);\n    }\n    for (i = 0; i \u003c 5; i++) {\n      code = ALPHA.charAt(lngVal % 20) + code;\n      code = ALPHA.charAt(latVal % 20) + code;\n      latVal = Math.floor(latVal / 20);\n      lngVal = Math.floor(lngVal / 20);\n    }\n    code = code.slice(0, Math.min(15, Math.max(10, codeLength)));\n    return code.slice(0, SEP_POS) + SEP + code.slice(SEP_POS);\n  }\n\n  function clean(code) {\n    return String(code || '').replace(/\\s+/g, '').toUpperCase();\n  }\n\n  function isValid(code) {\n    code = clean(code);\n    if (!code) return false;\n    var p = code.indexOf(SEP);\n    if (p \u003c 0 || p !== code.lastIndexOf(SEP)) return false;\n    if (p > SEP_POS || p % 2 === 1) return false;\n    if (code.length === 1) return false;\n    if (p === SEP_POS && code.length - p - 1 === 1) return false; // one digit after + is invalid\n    if (code.length - p - 1 === 1) return false;\n    var body = code.replace(SEP, '');\n    for (var i = 0; i \u003c body.length; i++) if (idx(body.charAt(i)) \u003c 0) return false;\n    if (p === SEP_POS) {\n      if (idx(body.charAt(0)) > 8) return false;\n      if (idx(body.charAt(1)) > 17) return false;\n    }\n    return true;\n  }\n  function isFull(code) {\n    code = clean(code);\n    return isValid(code) && code.indexOf(SEP) === SEP_POS;\n  }\n  function isShort(code) {\n    code = clean(code);\n    return isValid(code) && code.indexOf(SEP) \u003c SEP_POS;\n  }\n\n  function decode(code) {\n    code = clean(code);\n    if (!isFull(code)) return null;\n    var body = code.replace(SEP, '').replace(/0+$/, '');\n    var latInt = 0, lngInt = 0, i;\n    var pairs = Math.min(body.length, 10);\n    for (i = 0; i \u003c 10; i += 2) {\n      latInt = latInt * 20 + (i \u003c pairs ? idx(body.charAt(i)) : 0);\n      lngInt = lngInt * 20 + (i + 1 \u003c pairs ? idx(body.charAt(i + 1)) : 0);\n    }\n    var lat = latInt / 8000 - 90;\n    var lng = lngInt / 8000 - 180;\n    var latH = 1 / 8000, lngW = 1 / 8000;\n    if (body.length > 10) {\n      var g = Math.min(body.length, 15) - 10;\n      for (i = 0; i \u003c g; i++) {\n        var v = idx(body.charAt(10 + i));\n        var row = Math.floor(v / 4), col = v % 4;\n        latH /= 5; lngW /= 4;\n        lat += row * latH;\n        lng += col * lngW;\n      }\n    }\n    return {\n      lat: lat + latH / 2,\n      lng: lng + lngW / 2,\n      latLo: lat, lngLo: lng, latHi: lat + latH, lngHi: lng + lngW\n    };\n  }\n\n  // Recover a short code (\"5XXX+XX\") from a reference point (nearest match).\n  function recover(shortCode, refLat, refLng) {\n    shortCode = clean(shortCode);\n    if (isFull(shortCode)) return decode(shortCode);\n    if (!isShort(shortCode)) return null;\n    refLat = clipLat(refLat); refLng = normLng(refLng);\n    var padding = SEP_POS - shortCode.indexOf(SEP);\n    var resolution = Math.pow(20, 2 - padding / 2);\n    var half = resolution / 2;\n    var prefix = encode(refLat, refLng).replace(SEP, '').slice(0, padding);\n    var d = decode(prefix + shortCode);\n    if (!d) return null;\n    var cLat = d.lat, cLng = d.lng;\n    if (refLat + half \u003c cLat && cLat - resolution >= -90) cLat -= resolution;\n    else if (refLat - half > cLat && cLat + resolution \u003c 90) cLat += resolution;\n    if (refLng + half \u003c cLng) cLng -= resolution;\n    else if (refLng - half > cLng) cLng += resolution;\n    return { lat: cLat, lng: normLng(cLng) };\n  }\n\n  // Find a plus code token inside free text.\n  function findInText(text) {\n    var m = String(text || '').toUpperCase().match(/[2-9CFGHJMPQRVWX]{2,8}\\+[2-9CFGHJMPQRVWX]{2,7}/);\n    if (m && isValid(m[0])) return m[0];\n    return null;\n  }\n\n  return { encode: encode, decode: decode, recover: recover, isValid: isValid, isFull: isFull, isShort: isShort, findInText: findInText, clean: clean };\n})();\n\n/* MD Pins navigation library (shared by the app, p.html and exported pin pages).\n   Builds links that open a location in the navigation app the user picks. */\nvar MDNav = (function () {\n  'use strict';\n  var GP = 'https://play.google.com/store/apps/details?id=';\n\n  var BUILTIN = [\n    { id: 'waze', name: 'Waze', color: '#2BB3E6', pkg: 'com.waze', desc: 'يبدأ المسار مباشرة' },\n    { id: 'gmaps', name: 'Google Maps', color: '#2E9E55', pkg: 'com.google.android.apps.maps', desc: 'يبدأ التوجيه مباشرة' },\n    { id: 'dahliz', name: 'دهليز', color: '#D4143A', pkg: 'com.ms.jaber.wain', desc: 'يفتح الموقع في دهليز' },\n    { id: 'mapsme', name: 'Maps.me', color: '#2F8F4E', pkg: 'com.mapswithme.maps.pro', desc: 'يعمل دون إنترنت' },\n    { id: 'geo', name: 'تطبيق آخر…', color: '#6B6F7E', pkg: '', desc: 'قائمة بكل تطبيقات هاتفك' }\n  ];\n\n  var B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';\n  function ge0(lat, lon, zoom) {\n    var bitsPer = 30, maxV = Math.pow(2, bitsPer) - 1;\n    var latI = Math.round((lat + 90) / 180 * maxV);\n    var lo = lon; while (lo \u003c -180) lo += 360; while (lo >= 180) lo -= 360;\n    var lonI = Math.round((lo + 180) / 360 * maxV);\n    latI = Math.min(maxV, Math.max(0, latI)); lonI = Math.min(maxV, Math.max(0, lonI));\n    var out = B64.charAt(Math.max(0, Math.min(63, Math.round(((zoom || 16) - 4) * 4))));\n    for (var i = 0; i \u003c 9; i++) {\n      var v = 0;\n      for (var k = 0; k \u003c 3; k++) {\n        var bit = bitsPer - 1 - (i * 3 + k);\n        v = (v \u003c\u003c 2) | (((latI >>> bit) & 1) \u003c\u003c 1) | ((lonI >>> bit) & 1);\n      }\n      out += B64.charAt(v);\n    }\n    return out;\n  }\n\n  function enc(s) { return encodeURIComponent(s == null ? '' : s); }\n  function ll(p) { return p.lat.toFixed(7).replace(/0+$/, '').replace(/\\.$/, '') + ',' + p.lon.toFixed(7).replace(/0+$/, '').replace(/\\.$/, ''); }\n  function num(x) { return String(parseFloat(x.toFixed(7))); }\n  function isAndroid() { return typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || ''); }\n\n  function intent(host, scheme, pkg, fallback) {\n    return 'intent://' + host + '#Intent;scheme=' + scheme + (pkg ? ';package=' + pkg : '') +\n      (fallback ? ';S.browser_fallback_url=' + enc(fallback) : '') + ';end';\n  }\n\n  function fill(tpl, p) {\n    return String(tpl)\n      .replace(/\\{lat\\}/g, num(p.lat)).replace(/\\{lon\\}/g, num(p.lon))\n      .replace(/\\{latlon\\}/g, num(p.lat) + ',' + num(p.lon))\n      .replace(/\\{name\\}/g, enc(p.name || ''))\n      .replace(/\\{plus\\}/g, enc(p.plus || ''));\n  }\n\n  // Returns { url, web } : url = what we navigate to, web = plain https alternative for non-Android\n  function build(app, p) {\n    var lat = num(p.lat), lon = num(p.lon), name = p.name || '';\n    var u, web, a = isAndroid();\n    switch (app.id) {\n      case 'waze':\n        web = 'https://waze.com/ul?ll=' + lat + ',' + lon + '&navigate=yes';\n        u = a ? intent('waze.com/ul?ll=' + lat + ',' + lon + '&navigate=yes', 'https', 'com.waze', web) : web;\n        break;\n      case 'gmaps':\n        web = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon + '&travelmode=driving&dir_action=navigate';\n        u = a ? intent('www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lon + '&travelmode=driving&dir_action=navigate',\n          'https', 'com.google.android.apps.maps', web) : web;\n        break;\n      case 'dahliz':\n        web = 'https://dahliz.app/p?lat=' + lat + '&lon=' + lon + '&n=' + enc(name);\n        u = a ? intent('dahliz.app/p?lat=' + lat + '&lon=' + lon + '&n=' + enc(name), 'https', 'com.ms.jaber.wain', web) : web;\n        break;\n      case 'mapsme':\n        web = 'https://maps.me/link/ge0/' + ge0(p.lat, p.lon, 16) + '/' + enc(String(name).replace(/\\s+/g, '_'));\n        u = a ? intent('maps.me/link/ge0/' + ge0(p.lat, p.lon, 16) + '/' + enc(String(name).replace(/\\s+/g, '_')),\n          'https', 'com.mapswithme.maps.pro', web) : web;\n        break;\n      case 'geo':\n        web = 'https://maps.google.com/?q=' + lat + ',' + lon;\n        u = a ? 'geo:' + lat + ',' + lon + '?q=' + lat + ',' + lon + '(' + enc(name) + ')' : web;\n        break;\n      default: // custom app with a user template\n        u = fill(app.tpl || '', p);\n        web = u;\n    }\n    return { url: u, web: web };\n  }\n\n  function open(app, p) {\n    var r = build(app, p);\n    if (!r.url) return false;\n    if (/^https?:/i.test(r.url) && !isAndroid()) { window.open(r.url, '_blank'); }\n    else { window.location.href = r.url; }\n    return true;\n  }\n\n  function googleLink(p) { return 'https://maps.google.com/?q=' + ll(p); }\n\n  function pageLink(base, p, maxName) {\n    var n = (p.name || '').trim();\n    if (maxName != null && n.length > maxName) n = n.slice(0, maxName);\n    var u = base + 'p.html?lat=' + num(p.lat) + '&lon=' + num(p.lon);\n    if (n) u += '&n=' + enc(n);\n    return u;\n  }\n\n  return { BUILTIN: BUILTIN, build: build, open: open, fill: fill, googleLink: googleLink, pageLink: pageLink, ge0: ge0, isAndroid: isAndroid, GP: GP };\n})();\n\n(function () {\n  'use strict';\n  var D = /*%%DATA%%*/null;\n  var q = new URLSearchParams(location.search);\n  if (!D) {\n    var lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon'));\n    if (isFinite(lat) && isFinite(lon) && Math.abs(lat) \u003c= 90 && Math.abs(lon) \u003c= 180) {\n      D = { lat: lat, lon: lon, name: q.get('n') || '', city: q.get('c') || '' };\n    }\n  }\n  var app = document.getElementById('app');\n  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }\n  function toast(m) { var t = document.getElementById('ts'); t.textContent = m; t.className = 'toast on'; setTimeout(function () { t.className = 'toast'; }, 1700); }\n  function copy(txt) {\n    var ok = function () { toast('تم النسخ'); };\n    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();\n    function fb() { var a = document.createElement('textarea'); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { } a.remove(); }\n  }\n  if (!D) { app.appendChild(el('div', 'err', 'الرابط غير صالح: لا توجد إحداثيات.')); document.getElementById('nm').textContent = 'MD Pins'; return; }\n  var plus = D.plus || MDOlc.encode(D.lat, D.lon, 11);\n  var p = { lat: D.lat, lon: D.lon, name: D.name || '', plus: plus };\n  document.getElementById('nm').textContent = D.name || 'موقع محفوظ';\n  var sub = [D.city, D.country].filter(Boolean).join(' · ');\n  document.getElementById('sb').textContent = sub || 'افتح الموقع بأي برنامج توجيه';\n  document.title = (D.name || 'موقع') + ' — MD Pins';\n  var coords = D.lat.toFixed(6) + ', ' + D.lon.toFixed(6);\n\n  var card = el('div', 'card');\n  function row(k, v, cp, ltr) {\n    var r = el('div', 'row'); r.appendChild(el('div', 'k', k));\n    r.appendChild(el('div', 'v' + (ltr ? ' ltr' : ''), v));\n    if (cp) { var b = el('button', 'cp', 'نسخ'); b.onclick = function () { copy(cp); }; r.appendChild(b); }\n    card.appendChild(r);\n  }\n  row('الإحداثيات', coords, coords, true);\n  row('Plus Code', plus, plus, true);\n  if (D.acc) row('الدقة', '± ' + Math.round(D.acc) + ' م');\n  if (D.cat) row('التصنيف', D.cat);\n  if (D.note) row('ملاحظة', D.note);\n  app.appendChild(card);\n  if (D.photo) { var im = el('img', 'photo'); im.src = D.photo; im.alt = ''; app.appendChild(im); }\n\n  app.appendChild(el('h2', null, 'التوجيه — اختر البرنامج'));\n  var box = el('div', 'apps');\n  var apps = D.apps && D.apps.length ? D.apps : MDNav.BUILTIN;\n  apps.forEach(function (a) {\n    var b = el('button', 'app');\n    var i = el('i', null, (a.name || '?').charAt(0)); i.style.background = a.color || '#6B6F7E';\n    var t = el('div'); t.appendChild(el('b', null, a.name)); if (a.desc) t.appendChild(el('small', null, a.desc));\n    b.appendChild(i); b.appendChild(t);\n    b.insertAdjacentHTML('beforeend', '\u003csvg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\u003cpath d=\"M15 6l-6 6 6 6\"/>\u003c/svg>');\n    b.onclick = function () { MDNav.open(a, p); };\n    box.appendChild(b);\n  });\n  app.appendChild(box);\n  var two = el('div', 'two');\n  var c1 = el('button', 'btn', 'نسخ رابط Google'); c1.onclick = function () { copy(MDNav.googleLink(p)); };\n  var c2 = el('button', 'btn', 'نسخ الإحداثيات'); c2.onclick = function () { copy(coords); };\n  two.appendChild(c1); two.appendChild(c2); app.appendChild(two);\n  var f = el('div', 'foot'); f.innerHTML = 'تم الإنشاء بواسطة \u003cb>MD Pins\u003c/b>'; app.appendChild(f);\n})();\n\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+var GAS_CODE = "/**\n * MD Pins - Google Drive cloud sync (separate Apps Script project)\n * 1) Change PASSWORD below.  2) Deploy > New deployment > Web app\n *    Execute as: Me  |  Who has access: Anyone.   3) Paste the /exec URL in the app.\n * Data is stored in your own Drive, folder \"MD Pins\".\n */\nvar PASSWORD = 'change-me-123';\nvar FOLDER_NAME = 'MD Pins';\n\nfunction doGet() {\n  return ContentService.createTextOutput('MD Pins cloud is running').setMimeType(ContentService.MimeType.TEXT);\n}\n\nfunction doPost(e) {\n  var out;\n  var lock = LockService.getScriptLock();\n  try {\n    var req = JSON.parse(e.postData.contents);\n    if (String(req.pw) !== String(PASSWORD)) {\n      out = { ok: false, err: 'auth' };\n    } else {\n      lock.waitLock(25000);\n      if (req.action === 'ping') out = { ok: true };\n      else if (req.action === 'sync') out = { ok: true, data: syncAll_(req) };\n      else if (req.action === 'photoPut') { putPhoto_(req.id, req.v, req.data); out = { ok: true }; }\n      else if (req.action === 'photoGet') out = { ok: true, data: getPhoto_(req.id) };\n      else out = { ok: false, err: 'unknown' };\n    }\n  } catch (err) {\n    out = { ok: false, err: String(err && err.message || err) };\n  } finally {\n    try { lock.releaseLock(); } catch (x) { }\n  }\n  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction folder_() {\n  var it = DriveApp.getFoldersByName(FOLDER_NAME);\n  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);\n}\nfunction file_(name, create) {\n  var f = folder_(), it = f.getFilesByName(name);\n  if (it.hasNext()) return it.next();\n  return create ? f.createFile(name, '', MimeType.PLAIN_TEXT) : null;\n}\nfunction readJson_(name, def) {\n  var f = file_(name, false);\n  if (!f) return def;\n  try { return JSON.parse(f.getBlob().getDataAsString()); } catch (e) { return def; }\n}\nfunction writeJson_(name, obj) {\n  file_(name, true).setContent(JSON.stringify(obj));\n}\n\nfunction syncAll_(req) {\n  var db = readJson_('mdpins-data.json', { pins: {}, cats: null, apps: [], sU: 0 });\n  var incoming = req.pins || [];\n  for (var i = 0; i \u003c incoming.length; i++) {\n    var p = incoming[i];\n    if (!p || !p.id) continue;\n    var cur = db.pins[p.id];\n    if (!cur || (p.updated || 0) >= (cur.updated || 0)) db.pins[p.id] = p;\n  }\n  if ((req.sU || 0) > (db.sU || 0)) { db.cats = req.cats || null; db.apps = req.apps || []; db.sU = req.sU; }\n  // keep a rolling daily backup copy\n  var day = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');\n  if (db.lastDaily !== day) {\n    writeJson_('mdpins-backup-' + day + '.json', db);\n    db.lastDaily = day;\n    trimBackups_();\n  }\n  writeJson_('mdpins-data.json', db);\n  var list = [];\n  for (var k in db.pins) list.push(db.pins[k]);\n  return { pins: list, cats: db.cats, apps: db.apps, sU: db.sU || 0 };\n}\n\nfunction trimBackups_() {\n  var it = folder_().getFiles(), arr = [];\n  while (it.hasNext()) { var f = it.next(); if (f.getName().indexOf('mdpins-backup-') === 0) arr.push(f); }\n  arr.sort(function (a, b) { return a.getName() \u003c b.getName() ? 1 : -1; });\n  for (var i = 14; i \u003c arr.length; i++) arr[i].setTrashed(true);\n}\n\nfunction putPhoto_(id, v, data) {\n  if (!/^[A-Za-z0-9_-]+$/.test(String(id))) throw new Error('bad id');\n  file_('photo-' + id + '.txt', true).setContent(String(data));\n}\nfunction getPhoto_(id) {\n  if (!/^[A-Za-z0-9_-]+$/.test(String(id))) throw new Error('bad id');\n  var f = file_('photo-' + id + '.txt', false);\n  return f ? f.getBlob().getDataAsString() : null;\n}\n";
+/* ===== MD Pins - part 1: helpers, storage, settings, layers, location ===== */
+var VER = 'v1';
+var DEFAULT_SITE = 'https://mu95dw.github.io/MD-Pins/';
+var PALETTE = ['#E5173F', '#FF8A00', '#FFB020', '#18A957', '#12A594', '#2F6FED', '#8E44AD', '#D6409F', '#6B6F7E', '#16171F'];
+var DEF_CATS = [
+  { id: 'home', n: 'بيت', c: '#E5173F' }, { id: 'work', n: 'عمل', c: '#2F6FED' }, { id: 'food', n: 'مطعم', c: '#FF8A00' },
+  { id: 'shop', n: 'تسوق', c: '#12A594' }, { id: 'key', n: 'مهم', c: '#8E44AD' }, { id: 'other', n: 'أخرى', c: '#6B6F7E' }
+];
+var DEF_SET = {
+  theme: 'auto', minAcc: 30, capSecs: 8, dupM: 10, siteUrl: '', cloudUrl: '', cloudPw: '', cloudOn: true,
+  lastSync: 0, lastBackup: 0, remindDays: 30, firstUse: 0, hidden: [], lastNav: '', sort: 'near', cats: null, apps: [], sU: 0
+};
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function ic(n, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '"><use href="#i-' + n + '"/></svg>'; }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function now() { return Date.now(); }
+function pad(n) { return n < 10 ? '0' + n : '' + n; }
+function dateStr(t) { var d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function dateTimeStr(t) { var d = new Date(t); return dateStr(t) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function ago(t) {
+  if (!t) return 'لم يتم بعد';
+  var s = Math.max(0, (now() - t) / 1000);
+  if (s < 60) return 'الآن';
+  if (s < 3600) return 'قبل ' + Math.floor(s / 60) + ' د';
+  if (s < 86400) return 'قبل ' + Math.floor(s / 3600) + ' س';
+  return 'قبل ' + Math.floor(s / 86400) + ' يوم';
+}
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function debounce(fn, ms) { var t; return function () { var a = arguments, c = this; clearTimeout(t); t = setTimeout(function () { fn.apply(c, a); }, ms); }; }
+function copyText(txt) {
+  var ok = function () { toast('تم النسخ'); };
+  var fb = function () {
+    var a = document.createElement('textarea'); a.value = txt; a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); ok(); } catch (e) { toast('تعذّر النسخ'); }
+    a.remove();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb();
+}
+function jsonSafe(o) { return JSON.stringify(o).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029'); }
+function download(name, blob) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function safeName(s) { return String(s || 'pin').replace(/[\\/:*?"<>|#&'%\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || 'pin'; }
+function dataURLtoBlob(u) {
+  var p = u.split(','), mime = (p[0].match(/:(.*?);/) || [0, 'image/jpeg'])[1], bin = atob(p[1]), n = bin.length, a = new Uint8Array(n);
+  while (n--) a[n] = bin.charCodeAt(n);
+  return new Blob([a], { type: mime });
+}
+
+/* ---------- toast ---------- */
+var toastT = null;
+function toast(msg, act) {
+  var t = $('#toast'); t.innerHTML = '';
+  var s = document.createElement('span'); s.textContent = msg; t.appendChild(s);
+  if (act) { var b = document.createElement('button'); b.textContent = act.t; b.onclick = function () { t.classList.remove('on'); act.fn(); }; t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(toastT);
+  toastT = setTimeout(function () { t.classList.remove('on'); }, act ? 6500 : 2200);
+}
+
+/* ---------- storage (IndexedDB, with localStorage fallback) ---------- */
+var Store = (function () {
+  var db = null, useLS = false;
+  var LSP = 'mdp.';
+  function open() {
+    return new Promise(function (res) {
+      var done = false;
+      function fin(ok) { if (done) return; done = true; if (!ok) useLS = true; res(ok); }
+      try {
+        var r = indexedDB.open('mdpins', 1);
+        r.onupgradeneeded = function () { var d = r.result; ['pins', 'photos', 'kv', 'snaps'].forEach(function (s) { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s); }); };
+        r.onsuccess = function () { db = r.result; fin(true); };
+        r.onerror = function () { fin(false); };
+        r.onblocked = function () { fin(false); };
+        setTimeout(function () { fin(false); }, 4000);
+      } catch (e) { fin(false); }
+    });
+  }
+  function req(store, mode, fn) {
+    return new Promise(function (res, rej) {
+      try {
+        var t = db.transaction(store, mode), s = t.objectStore(store), r = fn(s);
+        t.oncomplete = function () { res(r && r.result); };
+        t.onerror = t.onabort = function () { rej(t.error); };
+      } catch (e) { rej(e); }
+    });
+  }
+  function lsKeys(store) {
+    var out = [], p = LSP + store + '.';
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf(p) === 0) out.push(k); }
+    return out;
+  }
+  return {
+    open: open,
+    isLS: function () { return useLS; },
+    get: function (s, k) {
+      if (useLS) { try { var v = localStorage.getItem(LSP + s + '.' + k); return Promise.resolve(v == null ? undefined : JSON.parse(v)); } catch (e) { return Promise.resolve(undefined); } }
+      return req(s, 'readonly', function (st) { return st.get(k); });
+    },
+    put: function (s, k, v) {
+      if (useLS) { try { localStorage.setItem(LSP + s + '.' + k, JSON.stringify(v)); return Promise.resolve(); } catch (e) { return Promise.reject(e); } }
+      return req(s, 'readwrite', function (st) { return st.put(v, k); });
+    },
+    del: function (s, k) {
+      if (useLS) { localStorage.removeItem(LSP + s + '.' + k); return Promise.resolve(); }
+      return req(s, 'readwrite', function (st) { return st.delete(k); });
+    },
+    all: function (s) {
+      if (useLS) {
+        var out = []; lsKeys(s).forEach(function (k) { try { out.push(JSON.parse(localStorage.getItem(k))); } catch (e) { } });
+        return Promise.resolve(out);
+      }
+      return req(s, 'readonly', function (st) { return st.getAll(); });
+    },
+    keys: function (s) {
+      if (useLS) return Promise.resolve(lsKeys(s).map(function (k) { return k.slice((LSP + s + '.').length); }));
+      return req(s, 'readonly', function (st) { return st.getAllKeys(); });
+    },
+    clear: function (s) {
+      if (useLS) { lsKeys(s).forEach(function (k) { localStorage.removeItem(k); }); return Promise.resolve(); }
+      return req(s, 'readwrite', function (st) { return st.clear(); });
+    }
+  };
+})();
+
+/* ---------- state ---------- */
+var S = { pins: [], set: null, loc: null, q: '', filter: 'all', pendingUpdate: false };
+
+function saveSet(touchCats) {
+  if (touchCats) S.set.sU = now();
+  try { localStorage.setItem('mdp.theme', S.set.theme); } catch (e) { }
+  return Store.put('kv', 'settings', S.set).catch(function () { toast('تعذّر حفظ الإعدادات'); });
+}
+function cats() { return S.set.cats && S.set.cats.length ? S.set.cats : DEF_CATS; }
+function catOf(id) { var a = cats(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
+function pinColor(p) { var c = catOf(p.cat); return c ? c.c : '#E5173F'; }
+function livePins() { return S.pins.filter(function (p) { return !p.deleted; }); }
+function pinById(id) { for (var i = 0; i < S.pins.length; i++) if (S.pins[i].id === id) return S.pins[i]; return null; }
+
+/* ---------- theme ---------- */
+function isDark() {
+  var t = S.set ? S.set.theme : 'auto';
+  return t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function applyTheme() {
+  var d = isDark();
+  document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+  var m = $('#tc'); if (m) m.setAttribute('content', d ? '#9C0F2A' : '#E5173F');
+  var b = $('#bTheme'); if (b) b.innerHTML = ic(d ? 'sun' : 'moon');
+}
+
+/* ---------- layers / history / back button ---------- */
+var layers = [], progPops = 0, popWaiters = [], exiting = false;
+var host = $('#layers');
+function mkLayer(kind, html) { var d = document.createElement('div'); d.className = 'layer ' + kind; d.innerHTML = html; return d; }
+function showLayer(el) { requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('on'); }); }); }
+function pushLayer(el, opts) {
+  opts = opts || {};
+  var l = { el: el, onBack: opts.onBack, guard: opts.guard, afterVeto: opts.afterVeto };
+  layers.push(l); host.appendChild(el);
+  try { history.pushState({ d: layers.length }, ''); } catch (e) { }
+  var tt = document.getElementById('toast'); if (tt) tt.classList.remove('on');
+  showLayer(el); return l;
+}
+function swapTop(el, opts) {
+  opts = opts || {};
+  var old = layers.pop(); if (old && old.el.parentNode) old.el.parentNode.removeChild(old.el);
+  var l = { el: el, onBack: opts.onBack, guard: opts.guard, afterVeto: opts.afterVeto };
+  layers.push(l); host.appendChild(el); showLayer(el); return l;
+}
+function removeLayerEl(l) { if (l && l.el && l.el.parentNode) l.el.parentNode.removeChild(l.el); }
+function closeTop() {
+  return new Promise(function (res) {
+    if (!layers.length) return res();
+    progPops++; popWaiters.push(res);
+    history.back();
+    setTimeout(function () {
+      var i = popWaiters.indexOf(res);
+      if (i >= 0) { popWaiters.splice(i, 1); progPops = Math.max(0, progPops - 1); removeLayerEl(layers.pop()); res(); }
+    }, 1500);
+  });
+}
+function closeAll() {
+  return new Promise(function (res) {
+    (function step() { if (!layers.length) return res(); closeTop().then(step); })();
+  });
+}
+window.addEventListener('popstate', function () {
+  if (exiting) return;
+  if (progPops > 0) {
+    progPops--; removeLayerEl(layers.pop());
+    var w = popWaiters.shift(); if (w) w();
+    flushUpdate(); return;
+  }
+  if (layers.length) {
+    var top = layers[layers.length - 1];
+    if (top.guard && top.guard()) { history.pushState({ d: layers.length }, ''); if (top.afterVeto) top.afterVeto(); return; }
+    layers.pop(); removeLayerEl(top);
+    if (top.onBack) top.onBack();
+    flushUpdate(); return;
+  }
+  history.pushState({ h: 1 }, '');
+  askExit();
+});
+function initHistory() {
+  try { history.replaceState({ r: 1 }, ''); history.pushState({ h: 1 }, ''); } catch (e) { }
+}
+function askExit() {
+  dlg({ title: 'إغلاق البرنامج؟', text: 'هل تريد الخروج من MD Pins؟', buttons: [{ t: 'خروج', v: 'x', cls: 'pri' }, { t: 'البقاء', v: 'n' }] })
+    .then(function (v) { if (v === 'x') doExit(); });
+}
+function doExit() {
+  exiting = true;
+  try { history.go(-1); } catch (e) { }
+  setTimeout(function () { try { window.close(); } catch (e) { } history.back(); }, 150);
+  setTimeout(function () { exiting = false; }, 2500);
+}
+
+/* dialogs */
+function dlg(o) {
+  return new Promise(function (res) {
+    var el = mkLayer('modal', '<div class="dlg" role="dialog"><h3>' + esc(o.title || '') + '</h3>' + (o.text ? '<p>' + esc(o.text) + '</p>' : '') + (o.html || '') + '<div class="bt"></div></div>');
+    var bt = el.querySelector('.bt'), done = false;
+    (o.buttons || []).forEach(function (b) {
+      var x = document.createElement('button'); x.className = 'btn ' + (b.cls || ''); x.textContent = b.t;
+      x.onclick = function () { if (done) return; done = true; closeTop().then(function () { res(b.v); }); };
+      bt.appendChild(x);
+    });
+    pushLayer(el, { onBack: function () { if (!done) { done = true; res(o.cancelValue !== undefined ? o.cancelValue : null); } } });
+    el.addEventListener('click', function (e) { if (e.target === el && !done) history.back(); });
+    if (o.onMount) o.onMount(el);
+  });
+}
+function askText(title, ph, init) {
+  var inp = null;
+  return dlg({
+    title: title, html: '<input class="in" id="_pi" placeholder="' + esc(ph || '') + '" value="' + esc(init || '') + '" style="margin-bottom:12px">',
+    buttons: [{ t: 'موافق', v: 'ok', cls: 'pri' }, { t: 'إلغاء', v: null }],
+    onMount: function (el) { inp = el.querySelector('#_pi'); setTimeout(function () { inp.focus(); }, 250); }
+  }).then(function (v) { return v === 'ok' ? inp.value.trim() : null; });
+}
+function sheet(html, opts) {
+  var el = mkLayer('sheet', '<div class="panel"><div class="grab"></div>' + html + '</div>');
+  el.addEventListener('click', function (e) { if (e.target === el) history.back(); });
+  pushLayer(el, opts); return el;
+}
+function pageLayer(title, bodyHtml, opts) {
+  opts = opts || {};
+  var el = mkLayer('page', '<div class="top"><button class="ib dk" data-back aria-label="رجوع">' + ic('back') + '</button><h2>' + esc(title) + '</h2><span data-tools style="display:flex;gap:8px"></span></div><div class="body">' + bodyHtml + '</div>');
+  el.querySelector('[data-back]').onclick = function () { history.back(); };
+  if (opts.replace) swapTop(el, opts); else pushLayer(el, opts);
+  return el;
+}
+
+/* ---------- location ---------- */
+function setLoc(lat, lon, acc) { S.loc = { lat: lat, lon: lon, acc: acc, t: now() }; }
+function refreshLoc() {
+  if (!navigator.geolocation) return Promise.resolve(null);
+  return new Promise(function (res) {
+    navigator.geolocation.getCurrentPosition(function (p) {
+      setLoc(p.coords.latitude, p.coords.longitude, p.coords.accuracy);
+      renderHome(); res(S.loc);
+    }, function () { res(null); }, { enableHighAccuracy: false, maximumAge: 120000, timeout: 9000 });
+  });
+}
+function fuse(readings, best) {
+  var lim = Math.max(best.acc * 1.5, best.acc + 2), sw = 0, sla = 0, slo = 0;
+  readings.forEach(function (r) {
+    if (r.acc <= lim) { var a = Math.max(r.acc, 0.5), w = 1 / (a * a); sw += w; sla += r.lat * w; slo += r.lon * w; }
+  });
+  return { lat: sla / sw, lon: slo / sw, acc: best.acc, n: readings.length };
+}
+function accClass(a) { return a <= 10 ? 'g' : (a <= S.set.minAcc ? 'y' : 'r'); }
+
+/* GPS capture: best reading over a few seconds. cb(result) is called with the final reading. */
+function startCapture(cb) {
+  if (!navigator.geolocation) { dlg({ title: 'الموقع غير متاح', text: 'هذا المتصفح لا يدعم تحديد الموقع.', buttons: [{ t: 'حسناً', v: 1 }] }); return; }
+  var secs = S.set.capSecs;
+  var el = mkLayer('sheet',
+    '<div class="panel"><div class="grab"></div><h3>تحديد موقعك بدقة</h3>' +
+    '<div class="acc" id="cAcc"><div class="big" id="cBig">…</div><small id="cTxt">بانتظار إشارة GPS</small></div>' +
+    '<div class="prog"><i id="cPr"></i></div><div class="tip ltr" id="cCo"></div>' +
+    '<div class="grid2" style="margin-top:14px"><button class="btn amb" id="cNow">حفظ الآن</button><button class="btn" id="cCancel">إلغاء</button></div></div>');
+  var readings = [], best = null, wid = null, timer = null, t0 = 0, finished = false, closed = false;
+  function stop() { if (wid != null) { try { navigator.geolocation.clearWatch(wid); } catch (e) { } wid = null; } clearInterval(timer); timer = null; }
+  function ui() {
+    var big = $('#cBig', el), acc = $('#cAcc', el);
+    if (!big) return;
+    var el2 = (now() - t0) / 1000;
+    $('#cPr', el).style.width = Math.min(100, el2 / secs * 100) + '%';
+    if (best) {
+      big.textContent = '± ' + Math.round(best.acc * 10) / 10 + ' م';
+      acc.className = 'acc ' + accClass(best.acc);
+      $('#cTxt', el).textContent = 'أفضل قراءة من ' + readings.length + ' قراءة' + (best.acc > S.set.minAcc ? ' — الدقة ضعيفة' : '');
+      $('#cCo', el).textContent = best.lat.toFixed(6) + ', ' + best.lon.toFixed(6);
+    }
+  }
+  function begin() {
+    readings = []; best = null; finished = false; t0 = now();
+    $('#cNow', el).disabled = false;
+    wid = navigator.geolocation.watchPosition(function (p) {
+      var r = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy || 999, t: now() };
+      readings.push(r); if (!best || r.acc < best.acc) best = r; ui();
+    }, function (e) {
+      stop();
+      var big = $('#cBig', el); if (!big) return;
+      big.textContent = '—'; $('#cAcc', el).className = 'acc r';
+      $('#cTxt', el).textContent = e && e.code === 1 ? 'تم رفض إذن الموقع. فعّله للمتصفح أو التطبيق من إعدادات الهاتف ثم أعد المحاولة.' : 'تعذّر تحديد الموقع. تأكد من تشغيل GPS وجرّب في مكان مكشوف.';
+      $('#cNow', el).disabled = true;
+    }, { enableHighAccuracy: true, maximumAge: 0, timeout: 25000 });
+    timer = setInterval(function () {
+      var e = now() - t0; ui();
+      if (best && ((e >= secs * 1000) || (e >= 3000 && best.acc <= 5))) finish();
+      else if (!best && e >= 28000) { stop(); $('#cTxt', el).textContent = 'لم تصل إشارة GPS. جرّب في مكان مكشوف ثم أعد المحاولة.'; $('#cNow', el).disabled = true; }
+    }, 200);
+  }
+  function finish() {
+    if (finished || !best) return; finished = true; stop();
+    var r = fuse(readings, best); setLoc(r.lat, r.lon, r.acc);
+    if (r.acc <= S.set.minAcc) { closed = true; cb(r, true); return; }
+    dlg({
+      title: 'الدقة أقل من المطلوب', cancelValue: 'cancel',
+      text: 'الدقة الحالية ± ' + Math.round(r.acc) + ' م، والحد المطلوب ' + S.set.minAcc + ' م.\nيُفضّل الانتقال إلى مكان مكشوف وإعادة المحاولة.',
+      buttons: [{ t: 'إعادة المحاولة', v: 'retry', cls: 'pri' }, { t: 'حفظ رغم ذلك', v: 'save' }, { t: 'إلغاء', v: 'cancel' }]
+    }).then(function (v) {
+      if (v === 'retry') begin();
+      else if (v === 'save') { closed = true; cb(r, true); }
+      else { closed = true; history.back(); }
+    });
+  }
+  pushLayer(el, { onBack: function () { closed = true; stop(); } });
+  el.addEventListener('click', function (e) { if (e.target === el) history.back(); });
+  $('#cNow', el).onclick = function () { if (best) finish(); };
+  $('#cCancel', el).onclick = function () { history.back(); };
+  begin();
+}
+
+/* ---------- names: offline nearest city + online (OpenStreetMap) ---------- */
+function offlineGeo(lat, lon) {
+  var n = MDCore.nearestCity(lat, lon);
+  if (!n || n.dist > 250000) return { city: '', country: '', cc: '' };
+  var near = n.dist > 40000;
+  return { city: (near ? 'قرب ' : '') + n.ar, country: n.country, cc: n.cc };
+}
+function osmGeo(lat, lon) {
+  if (!navigator.onLine || typeof fetch !== 'function') return Promise.resolve(null);
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var to = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
+  var url = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=ar&lat=' + lat.toFixed(6) + '&lon=' + lon.toFixed(6);
+  return fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    clearTimeout(to);
+    if (!j || !j.address) return null;
+    var a = j.address;
+    var city = a.city || a.town || a.village || a.municipality || a.suburb || a.county || a.state || '';
+    return { city: city, country: a.country || '', cc: (a.country_code || '').toUpperCase() };
+  }).catch(function () { clearTimeout(to); return null; });
+}
+
+/* ---------- photos ---------- */
+function loadImage(src) {
+  return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; });
+}
+function imgToData(file, max, q) {
+  return new Promise(function (res, rej) {
+    var rd = new FileReader();
+    rd.onerror = rej;
+    rd.onload = function () {
+      loadImage(rd.result).then(function (im) {
+        var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        res(c.toDataURL('image/jpeg', q));
+      }, rej);
+    };
+    rd.readAsDataURL(file);
+  });
+}
+function makePhoto(file) {
+  return Promise.all([imgToData(file, 900, 0.72), imgToData(file, 110, 0.6)]).then(function (r) { return { photo: r[0], thumb: r[1] }; });
+}
+
+/* ---------- pins ---------- */
+function findDup(lat, lon, exceptId) {
+  var m = S.set.dupM, best = null, bd = 1e12;
+  livePins().forEach(function (p) {
+    if (p.id === exceptId) return;
+    var d = MDCore.haversine(lat, lon, p.lat, p.lon);
+    if (d <= m && d < bd) { bd = d; best = p; }
+  });
+  return best ? { pin: best, dist: bd } : null;
+}
+function upsertPin(p) {
+  var i = S.pins.findIndex(function (x) { return x.id === p.id; });
+  if (i >= 0) S.pins[i] = p; else S.pins.push(p);
+}
+function persistPin(p, noTouch) {
+  if (!noTouch) p.updated = now();
+  upsertPin(p);
+  if (!S.set.firstUse) { S.set.firstUse = now(); saveSet(); }
+  return Store.put('pins', p.id, p).then(function () { Cloud.dirty(); }, function () { toast('تعذّر الحفظ: مساحة التخزين ممتلئة أو غير متاحة'); });
+}
+function getPhoto(id) { return Store.get('photos', id).catch(function () { return undefined; }); }
+function distOf(p) { return S.loc ? MDCore.haversine(S.loc.lat, S.loc.lon, p.lat, p.lon) : null; }
+function siteBase() {
+  var s = (S.set.siteUrl || '').trim();
+  if (!s && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) s = location.origin + location.pathname.replace(/[^/]*$/, '');
+  if (!s) s = DEFAULT_SITE;
+  if (s.charAt(s.length - 1) !== '/') s += '/';
+  return s;
+}
+function allApps() {
+  var hid = S.set.hidden || [];
+  var a = MDNav.BUILTIN.filter(function (x) { return hid.indexOf(x.id) < 0; });
+  (S.set.apps || []).forEach(function (x) { a.push({ id: x.id, name: x.name, tpl: x.tpl, color: x.color || '#6B6F7E', desc: 'تطبيق مضاف' }); });
+  return a;
+}
+
+/* ===== MD Pins - part 2: home, editor, detail, navigation, share, QR ===== */
+var SORT_LABEL = { near: 'الأقرب', 'new': 'الأحدث', name: 'الاسم' };
+
+function visiblePins() {
+  var q = MDCore.norm(S.q);
+  var arr = livePins().filter(function (p) {
+    if (S.filter === 'fav' && !p.fav) return false;
+    if (S.filter !== 'all' && S.filter !== 'fav' && p.cat !== S.filter) return false;
+    if (q) {
+      var hay = MDCore.norm([p.name, p.city, p.country, p.note, p.plus].join(' '));
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  var mode = S.set.sort;
+  if (mode === 'near' && !S.loc) mode = 'new';
+  arr.sort(function (a, b) {
+    if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+    if (mode === 'near') return distOf(a) - distOf(b);
+    if (mode === 'name') return String(a.name).localeCompare(String(b.name), 'ar');
+    return b.created - a.created;
+  });
+  return arr;
+}
+
+function renderHome() {
+  if (!S.set) return;
+  var live = livePins();
+  $('#nAll').textContent = live.length;
+  $('#nFav').textContent = live.filter(function (p) { return p.fav; }).length;
+  $('#sFav').classList.toggle('on', S.filter === 'fav');
+  $('#hint').textContent = S.loc ? ('موقعك الحالي: ± ' + Math.round(S.loc.acc) + ' م · ' + ago(S.loc.t)) : 'اضغط «موقعي الآن» لتحديد موقعك وحفظه';
+  var mode = S.set.sort === 'near' && !S.loc ? 'new' : S.set.sort;
+  $('#bSort').textContent = SORT_LABEL[mode];
+
+  // backup reminder
+  var ref = S.set.lastBackup || S.set.firstUse, bn = $('#banner');
+  if (live.length && ref && (now() - ref) > S.set.remindDays * 86400000) {
+    var days = Math.floor((now() - ref) / 86400000);
+    bn.innerHTML = '<div class="banner">' + ic('alert') + '<div><b>حان وقت النسخ الاحتياطي</b>' + (S.set.lastBackup ? 'مرّ ' + days + ' يوم على آخر نسخة' : 'لم تأخذ أي نسخة احتياطية بعد') + '</div><button id="bkNow">نسخ الآن</button></div>';
+    $('#bkNow').onclick = function () { exportBackup(); };
+  } else bn.innerHTML = '';
+
+  // category chips (only used ones)
+  var used = {}; live.forEach(function (p) { if (p.cat) used[p.cat] = 1; });
+  var ch = '<button class="chip' + (S.filter === 'all' ? ' on' : '') + '" data-f="all">الكل</button>';
+  cats().forEach(function (c) {
+    if (used[c.id]) ch += '<button class="chip' + (S.filter === c.id ? ' on' : '') + '" data-f="' + esc(c.id) + '" style="--c:' + c.c + '"><i></i>' + esc(c.n) + '</button>';
+  });
+  $('#chips').innerHTML = ch;
+
+  var arr = visiblePins(), html = '';
+  arr.forEach(function (p) {
+    var d = distOf(p), where = [p.city, p.country].filter(Boolean).join(' · ');
+    var meta = [];
+    if (d != null) meta.push('<span class="ds">' + MDCore.fmtDist(d) + '</span>');
+    if (p.acc) meta.push('± ' + Math.round(p.acc) + ' م');
+    html += '<div class="pcard" data-id="' + esc(p.id) + '" style="--c:' + pinColor(p) + '" role="button" tabindex="0">' +
+      '<div class="th">' + (p.thumb ? '<img src="' + p.thumb + '" alt="">' : ic('pin')) + '</div>' +
+      '<div class="pi"><b>' + (p.pinned ? ic('tackf') : '') + (p.fav ? ic('starf') : '') + '<span>' + esc(p.name) + '</span></b>' +
+      '<small>' + (esc(where) || 'بدون مدينة') + '</small>' + (meta.length ? '<small>' + meta.join(' · ') + '</small>' : '') + '</div>' +
+      '<button class="nv" data-nav aria-label="توجيه">' + ic('nav') + '</button></div>';
+  });
+  if (!html) {
+    html = live.length ?
+      '<div class="empty">لا توجد نتائج مطابقة.</div>' :
+      '<div class="empty"><svg viewBox="0 0 24 24"><use href="#logo2"/></svg><div><b>لا توجد دبابيس بعد</b></div><div>اضغط «موقعي الآن» لحفظ مكانك، أو أضف موقعاً بإحداثيات أو Plus Code.</div></div>';
+  }
+  $('#list').innerHTML = html;
+}
+
+/* ---------------- categories ---------------- */
+function newCategory() {
+  return askText('تصنيف جديد', 'اسم التصنيف').then(function (name) {
+    if (!name) return null;
+    var color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    var sw = PALETTE.map(function (c) { return '<button class="sw' + (c === color ? ' on' : '') + '" data-c="' + c + '" style="--c:' + c + '" aria-label="لون"></button>'; }).join('');
+    return dlg({
+      title: 'اختر لون «' + name + '»', html: '<div class="swatches">' + sw + '</div>',
+      buttons: [{ t: 'إضافة', v: 'ok', cls: 'pri' }, { t: 'إلغاء', v: null }],
+      onMount: function (el) {
+        el.querySelectorAll('.sw').forEach(function (b) {
+          b.onclick = function () { color = b.getAttribute('data-c'); el.querySelectorAll('.sw').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+        });
+      }
+    }).then(function (v) {
+      if (v !== 'ok') return null;
+      if (!S.set.cats || !S.set.cats.length) S.set.cats = DEF_CATS.map(function (c) { return { id: c.id, n: c.n, c: c.c }; });
+      var c = { id: 'c' + uid(), n: name, c: color };
+      S.set.cats.push(c); saveSet(true); Cloud.dirty();
+      return c;
+    });
+  });
+}
+
+/* ---------------- editor (new / external / edit) ---------------- */
+function openEditor(o) {
+  o = o || {};
+  var orig = o.pin || null, E;
+  if (orig) E = JSON.parse(JSON.stringify(orig));
+  else E = {
+    id: uid(), name: '', lat: null, lon: null, acc: 0, plus: '', country: '', cc: '', city: '', geo: 'off', note: '', cat: '',
+    fav: false, pinned: false, hasPhoto: false, thumb: '', photoV: 0, created: now(), updated: 0, src: 'coords'
+  };
+  if (o.init && !orig) { E.lat = o.init.lat; E.lon = o.init.lon; E.acc = o.init.acc || 0; E.src = o.init.src || 'coords'; }
+  var photo; // undefined = unchanged, '' = removed, object = new
+  var dirty = false, saving = false;
+
+  var body =
+    '<div id="eAccBox"></div>' +
+    '<label class="f">اسم الموقع</label><input class="in" id="eName" maxlength="80" placeholder="مثال: البيت، الورشة، مطعم…" autocomplete="off">' +
+    '<label class="f">الإحداثيات</label><input class="in ltr" id="eCo" placeholder="30.448706, 47.661904" autocomplete="off" autocapitalize="off"><div class="st" id="eCoSt"></div>' +
+    '<label class="f">Plus Code</label><input class="in ltr" id="ePl" placeholder="8H29CMX6+FQJ" autocomplete="off" autocapitalize="characters"><div class="st" id="ePlSt"></div>' +
+    '<div class="grid2"><div><label class="f">المدينة</label><input class="in" id="eCity"></div><div><label class="f">الدولة</label><input class="in" id="eCtry"></div></div>' +
+    '<div class="st" id="eGeoSt"></div>' +
+    '<label class="f">التصنيف</label><div class="chips" id="eCats" style="flex-wrap:wrap"></div>' +
+    '<label class="f">ملاحظة</label><textarea class="in" id="eNote" placeholder="اختياري"></textarea>' +
+    '<label class="f">صورة (اختيارية، تُضغط تلقائياً)</label><div class="edph" id="ePh"></div><input type="file" accept="image/*" id="eFile" class="hide">' +
+    '<div class="grid2" style="margin-top:20px"><button class="btn pri" id="eSave">' + ic('check') + 'حفظ</button><button class="btn" id="eCancel">إلغاء</button></div>';
+
+  var ctl = {};
+  var el = pageLayer(orig ? 'تعديل الدبوس' : (o.init ? 'دبوس جديد' : 'إضافة من الخارج'), body, {
+    replace: !!o.replace,
+    guard: function () { return dirty && !saving; },
+    afterVeto: function () {
+      dlg({ title: 'تجاهل التغييرات؟', text: 'لم تحفظ هذا الدبوس بعد.', buttons: [{ t: 'متابعة التعديل', v: 'stay', cls: 'pri' }, { t: 'تجاهل', v: 'drop', cls: 'bad' }], cancelValue: 'stay' })
+        .then(function (v) { if (v === 'drop') { dirty = false; closeTop(); } });
+    }
+  });
+  var $e = function (s) { return $(s, el); };
+  ctl.name = $e('#eName'); ctl.co = $e('#eCo'); ctl.pl = $e('#ePl'); ctl.city = $e('#eCity'); ctl.ctry = $e('#eCtry'); ctl.note = $e('#eNote');
+  ctl.name.value = E.name; ctl.note.value = E.note || ''; ctl.city.value = E.city || ''; ctl.ctry.value = E.country || '';
+  if (E.lat != null) { ctl.co.value = MDCore.fmtCoord(E.lat, E.lon); ctl.pl.value = E.plus || MDOlc.encode(E.lat, E.lon, 11); }
+  if (E.acc) $e('#eAccBox').innerHTML = '<div class="help" style="display:flex;align-items:center;gap:8px;margin-top:0">' + ic('target') + 'دقة القراءة: <b>± ' + Math.round(E.acc * 10) / 10 + ' م</b></div>';
+
+  function setSt(id, msg, cls) { var s = $e(id); s.textContent = msg || ''; s.className = 'st' + (cls ? ' ' + cls : ''); }
+  var geoToken = 0;
+  var geoUpdate = debounce(function () {
+    if (E.lat == null || E.geo === 'man') return;
+    var tok = ++geoToken, lat = E.lat, lon = E.lon, g = offlineGeo(lat, lon);
+    ctl.city.value = g.city; ctl.ctry.value = g.country; E.geo = 'off';
+    setSt('#eGeoSt', g.city ? 'الاسم تقريبي (بدون إنترنت) — يتحسّن عند توفر الإنترنت' : 'الموقع خارج قائمة المدن المضمّنة — اكتب المدينة يدوياً إن شئت', '');
+    osmGeo(lat, lon).then(function (r) {
+      if (!r || tok !== geoToken || E.geo === 'man' || !r.city && !r.country) return;
+      ctl.city.value = r.city; ctl.ctry.value = r.country; E.geo = 'osm';
+      setSt('#eGeoSt', 'الاسم من الخرائط ✓', 'ok');
+    });
+  }, 500);
+
+  function applyParsed(r, from) {
+    if (r.err) return false;
+    E.lat = r.lat; E.lon = r.lon; E.plus = MDOlc.encode(r.lat, r.lon, 11); dirty = true;
+    if (from !== 'co') ctl.co.value = MDCore.fmtCoord(r.lat, r.lon);
+    if (from !== 'pl') ctl.pl.value = E.plus;
+    geoUpdate(); return true;
+  }
+  var errMsg = {
+    empty: '', unrecognized: 'صيغة غير مفهومة. اكتب مثل: 30.448706, 47.661904', range: 'الإحداثيات خارج النطاق المسموح',
+    short_need_ref: 'الرمز مختصر: أضف اسم المدينة بعده (مثل 7C5X+X2 بغداد) أو فعّل الموقع', bad_plus: 'Plus Code غير صالح'
+  };
+  ctl.co.addEventListener('input', function () {
+    var v = ctl.co.value.trim(); if (!v) { setSt('#eCoSt', ''); return; }
+    var r = MDCore.smartParse(v, { ref: S.loc });
+    if (applyParsed(r, 'co')) { setSt('#eCoSt', '✓ إحداثيات صحيحة', 'ok'); setSt('#ePlSt', ''); } else setSt('#eCoSt', errMsg[r.err] || 'غير صالح', 'er');
+  });
+  ctl.co.addEventListener('change', function () { if (E.lat != null && !MDCore.smartParse(ctl.co.value, {}).err) ctl.co.value = MDCore.fmtCoord(E.lat, E.lon); });
+  ctl.pl.addEventListener('input', function () {
+    var v = ctl.pl.value.trim(); if (!v) { setSt('#ePlSt', ''); return; }
+    var r = MDCore.smartParse(v, { ref: S.loc });
+    if (applyParsed(r, 'pl')) { setSt('#ePlSt', r.kind === 'plus-short' ? '✓ رمز مختصر — حُسب بالنسبة للمدينة/موقعك الحالي' : '✓ Plus Code صحيح', 'ok'); setSt('#eCoSt', ''); }
+    else setSt('#ePlSt', errMsg[r.err] || 'غير صالح', 'er');
+  });
+  ctl.pl.addEventListener('change', function () { if (E.lat != null) ctl.pl.value = E.plus; });
+  ctl.city.addEventListener('input', function () { E.geo = 'man'; dirty = true; });
+  ctl.ctry.addEventListener('input', function () { E.geo = 'man'; dirty = true; });
+  [ctl.name, ctl.note].forEach(function (x) { x.addEventListener('input', function () { dirty = true; }); });
+
+  // categories
+  function drawCats() {
+    var h = '';
+    cats().forEach(function (c) { h += '<button class="chip' + (E.cat === c.id ? ' on' : '') + '" data-c="' + esc(c.id) + '" style="--c:' + c.c + '"><i></i>' + esc(c.n) + '</button>'; });
+    h += '<button class="chip plus" data-new>' + ic('plus') + 'تصنيف جديد</button>';
+    $e('#eCats').innerHTML = h;
+  }
+  drawCats();
+  $e('#eCats').onclick = function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    dirty = true;
+    if (b.hasAttribute('data-new')) { newCategory().then(function (c) { if (c) { E.cat = c.id; } drawCats(); }); return; }
+    var id = b.getAttribute('data-c'); E.cat = (E.cat === id) ? '' : id; drawCats();
+  };
+
+  // photo
+  function drawPhoto(src) {
+    var h = '';
+    if (src) h += '<img src="' + src + '" alt=""><button class="btn sm" id="phDel">' + ic('trash') + 'إزالة</button>';
+    h += '<button class="btn sm" id="phAdd">' + ic('camera') + (src ? 'تغيير' : 'إضافة صورة') + '</button>';
+    $e('#ePh').innerHTML = h;
+    $e('#phAdd').onclick = function () { $e('#eFile').click(); };
+    var d = $e('#phDel'); if (d) d.onclick = function () { photo = ''; dirty = true; drawPhoto(null); };
+  }
+  drawPhoto(null);
+  if (E.hasPhoto) getPhoto(E.id).then(function (d) { if (d && photo === undefined) drawPhoto(d); });
+  $e('#eFile').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    toast('جارٍ معالجة الصورة…');
+    makePhoto(f).then(function (r) { photo = r; dirty = true; drawPhoto(r.photo); }, function () { toast('تعذّر قراءة الصورة'); });
+    this.value = '';
+  };
+
+  if (E.lat == null) setTimeout(function () { ctl.pl.focus(); }, 300);
+  else if (!orig) setTimeout(function () { ctl.name.focus(); }, 300);
+  if (!orig && E.lat != null) { dirty = true; geoUpdate(); }
+
+  $e('#eCancel').onclick = function () { history.back(); };
+  $e('#eSave').onclick = async function () {
+    if (saving) return;
+    var parsed = MDCore.smartParse(ctl.co.value || ctl.pl.value, { ref: S.loc });
+    if (E.lat == null || !MDCore.validLL(E.lat, E.lon)) {
+      if (!parsed.err) applyParsed(parsed, '');
+      else { toast('أدخل إحداثيات أو Plus Code صحيحاً'); (ctl.co.value ? ctl.co : ctl.pl).focus(); return; }
+    }
+    var moved = !orig || MDCore.haversine(E.lat, E.lon, orig.lat, orig.lon) > 0.5;
+    if (moved) {
+      var dup = findDup(E.lat, E.lon, E.id);
+      if (dup) {
+        var ch = await dlg({
+          title: 'هذا الموقع محفوظ مسبقاً', cancelValue: 'cancel',
+          text: 'يوجد دبوس باسم «' + dup.pin.name + '» على بعد ' + MDCore.fmtDist(dup.dist) + ' من هذا الموقع.',
+          buttons: [{ t: 'عرض الموجود', v: 'view', cls: 'pri' }, { t: 'احفظ رغم ذلك', v: 'save' }, { t: 'إلغاء', v: 'cancel' }]
+        });
+        if (ch === 'view') { openDetail(dup.pin.id); return; }
+        if (ch !== 'save') return;
+      }
+    }
+    saving = true;
+    E.name = ctl.name.value.trim() || ('موقع ' + dateTimeStr(now()));
+    E.city = ctl.city.value.trim(); E.country = ctl.ctry.value.trim(); E.note = ctl.note.value.trim();
+    if (!E.city && !E.country && E.geo !== 'man') { var og = offlineGeo(E.lat, E.lon); E.city = og.city; E.country = og.country; E.geo = 'off'; }
+    E.plus = MDOlc.encode(E.lat, E.lon, 11);
+    if (E.geo === 'man') { /* keep manual names */ }
+    if (photo !== undefined) {
+      E.photoV = now();
+      if (photo === '') { E.hasPhoto = false; E.thumb = ''; E.photoDirty = false; try { await Store.del('photos', E.id); } catch (e) { } }
+      else {
+        try { await Store.put('photos', E.id, photo.photo); E.hasPhoto = true; E.thumb = photo.thumb; E.photoDirty = true; }
+        catch (e) { toast('تعذّر حفظ الصورة (المساحة ممتلئة)'); E.hasPhoto = !!(orig && orig.hasPhoto); }
+      }
+    }
+    await persistPin(E);
+    dirty = false;
+    await closeTop();
+    renderHome();
+    if (orig) { var dv = $('#dBody'); if (dv && dv._render) dv._render(); toast('تم حفظ التعديلات'); }
+    else toast('تم حفظ الدبوس', { t: 'توجيه', fn: function () { openNav(E); } });
+    if (o.onSaved) o.onSaved(E);
+  };
+}
+
+/* ---------------- detail ---------------- */
+function openDetail(id) {
+  var el = pageLayer('', '<div id="dBody"></div>', {});
+  var body = $('#dBody', el);
+  function render() {
+    var p = pinById(id); if (!p || p.deleted) return;
+    $('h2', el).textContent = p.name;
+    $('[data-tools]', el).innerHTML =
+      '<button class="ib dk" data-a="fav" aria-label="مفضلة" style="' + (p.fav ? 'color:var(--amb2)' : '') + '">' + ic(p.fav ? 'starf' : 'star') + '</button>' +
+      '<button class="ib dk" data-a="pin" aria-label="تثبيت" style="' + (p.pinned ? 'color:var(--b1)' : '') + '">' + ic(p.pinned ? 'tackf' : 'tack') + '</button>';
+    var c = catOf(p.cat), d = distOf(p);
+    var rows = '';
+    function kv(k, v, cp, ltr) { rows += '<div class="kv"><div class="k">' + k + '</div><div class="v' + (ltr ? ' ltr' : '') + '">' + v + '</div>' + (cp ? '<button class="cp" data-cp="' + esc(cp) + '">نسخ</button>' : '') + '</div>'; }
+    kv('الإحداثيات', esc(MDCore.fmtCoord(p.lat, p.lon)), MDCore.fmtCoord(p.lat, p.lon), true);
+    kv('Plus Code', esc(p.plus || ''), p.plus, true);
+    var where = [p.city, p.country].filter(Boolean).join(' · ');
+    if (where) kv('المكان', esc(where) + (p.geo === 'osm' ? '' : ' <small style="color:var(--mut)">(تقريبي)</small>'));
+    if (p.acc) kv('الدقة', '± ' + Math.round(p.acc * 10) / 10 + ' م');
+    if (d != null) kv('المسافة', MDCore.fmtDist(d));
+    if (c) kv('التصنيف', '<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:50%;background:' + c.c + ';display:inline-block"></i>' + esc(c.n) + '</span>');
+    if (p.note) kv('ملاحظة', esc(p.note).replace(/\n/g, '<br>'));
+    kv('أضيف', dateTimeStr(p.created));
+    body.innerHTML =
+      '<button class="btn pri" data-a="nav" style="min-height:60px;font-size:17px">' + ic('nav') + 'توجيه إلى الموقع</button>' +
+      '<div class="grid3" style="margin-top:10px"><button class="act" data-a="share">' + ic('share') + 'مشاركة</button><button class="act" data-a="qr">' + ic('qr') + 'رمز QR</button><button class="act" data-a="html">' + ic('file') + 'ملف HTML</button></div>' +
+      '<div class="card">' + rows + '</div><div id="dPh"></div>' +
+      '<div class="grid2"><button class="btn" data-a="edit">' + ic('edit') + 'تعديل</button><button class="btn bad" data-a="del">' + ic('trash') + 'حذف</button></div>';
+    if (p.hasPhoto) getPhoto(p.id).then(function (ph) {
+      if (!ph) return;
+      var box = $('#dPh', el); if (!box) return;
+      box.innerHTML = '<img class="photo" src="' + ph + '" alt="">';
+      box.firstChild.onclick = function () { dlg({ title: '', html: '<img src="' + ph + '" style="width:100%;border-radius:14px;margin-bottom:12px" alt="">', buttons: [{ t: 'إغلاق', v: 1 }] }); };
+    });
+  }
+  body._render = render;
+  render();
+  el.addEventListener('click', async function (ev) {
+    var cp = ev.target.closest('[data-cp]'); if (cp) { copyText(cp.getAttribute('data-cp')); return; }
+    var b = ev.target.closest('[data-a]'); if (!b) return;
+    var p = pinById(id); if (!p) return;
+    var a = b.getAttribute('data-a');
+    if (a === 'nav') openNav(p);
+    else if (a === 'share') openShare(p);
+    else if (a === 'qr') openQR(p);
+    else if (a === 'html') shareHtml(p);
+    else if (a === 'edit') openEditor({ pin: p });
+    else if (a === 'fav') { p.fav = !p.fav; await persistPin(p); render(); renderHome(); }
+    else if (a === 'pin') { p.pinned = !p.pinned; await persistPin(p); render(); renderHome(); toast(p.pinned ? 'تم تثبيت الدبوس أعلى القائمة' : 'أُلغي التثبيت'); }
+    else if (a === 'del') {
+      var v = await dlg({ title: 'حذف «' + p.name + '»؟', text: 'يمكنك التراجع خلال ثوانٍ بعد الحذف.', buttons: [{ t: 'حذف', v: 'y', cls: 'bad' }, { t: 'إلغاء', v: null }] });
+      if (v !== 'y') return;
+      p.deleted = true; await persistPin(p);
+      await closeTop(); renderHome();
+      toast('تم حذف الدبوس', { t: 'تراجع', fn: async function () { p.deleted = false; await persistPin(p); renderHome(); toast('أُعيد الدبوس'); } });
+    }
+  });
+}
+
+/* ---------------- navigation chooser ---------------- */
+function navPin(p) { return { lat: p.lat, lon: p.lon, name: p.name, plus: p.plus }; }
+function openNav(p) {
+  var apps = allApps(), last = S.set.lastNav;
+  apps.sort(function (a, b) { return (b.id === last ? 1 : 0) - (a.id === last ? 1 : 0); });
+  var h = '<h3>التوجيه إلى «' + esc(p.name) + '»</h3>';
+  apps.forEach(function (a) {
+    h += '<button class="apc" data-id="' + esc(a.id) + '"><i style="background:' + a.color + '">' + (a.id === 'geo' ? ic('list') : esc(a.name.charAt(0))) + '</i><span><b>' + esc(a.name) + '</b><small>' + esc(a.desc || '') + '</small></span>' + (a.id === last ? '<span class="tag">آخر استخدام</span>' : '') + '</button>';
+  });
+  h += '<button class="btn sm" id="nvMan" style="margin-top:4px">' + ic('gear') + 'إدارة تطبيقات التوجيه</button>';
+  var el = sheet(h);
+  el.onclick = function (ev) {
+    if (ev.target === el) { history.back(); return; }
+    if (ev.target.closest('#nvMan')) { closeTop().then(function () { openSettings('apps'); }); return; }
+    var b = ev.target.closest('.apc'); if (!b) return;
+    var id = b.getAttribute('data-id'), app = allApps().filter(function (x) { return x.id === id; })[0];
+    if (!app) return;
+    S.set.lastNav = id; saveSet();
+    MDNav.open(app, navPin(p));
+    setTimeout(function () { if (layers.length && layers[layers.length - 1].el === el) closeTop(); }, 400);
+  };
+}
+
+/* ---------------- share ---------------- */
+function shareLinks(p) {
+  var np = navPin(p);
+  return { g: MDNav.googleLink(np), page: MDNav.pageLink(siteBase(), np, 50) };
+}
+function shareText(p) {
+  var l = shareLinks(p);
+  return '📍 ' + p.name + '\n' + l.g + '\n\nافتح بأي برنامج:\n' + l.page;
+}
+function openShare(p) {
+  var h = '<h3>مشاركة «' + esc(p.name) + '»</h3><div class="grid2">' +
+    '<button class="act" data-a="sys">' + ic('share') + 'مشاركة (كل التطبيقات)</button>' +
+    '<button class="act" data-a="html">' + ic('file') + 'ملف HTML للموقع</button>' +
+    '<button class="act" data-a="wa">' + ic('send') + 'واتساب</button>' +
+    '<button class="act" data-a="tg">' + ic('send') + 'تيليجرام</button>' +
+    '<button class="act" data-a="copy">' + ic('copy') + 'نسخ الرسالة</button>' +
+    '<button class="act" data-a="qr">' + ic('qr') + 'رمز QR</button></div>' +
+    '<div class="tip" style="margin-top:12px">الرسالة: رابط Google Maps (تظهر معه معاينة) ثم رابط «افتح بأي برنامج».' + (p.hasPhoto ? '<br>لإرسال الصورة استعمل «مشاركة (كل التطبيقات)».' : '') + '</div>';
+  var el = sheet(h);
+  el.onclick = async function (ev) {
+    if (ev.target === el) { history.back(); return; }
+    var b = ev.target.closest('[data-a]'); if (!b) return;
+    var a = b.getAttribute('data-a'), txt = shareText(p), l = shareLinks(p);
+    if (a === 'sys') sysShare(p);
+    else if (a === 'html') shareHtml(p);
+    else if (a === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
+    else if (a === 'tg') window.open('https://t.me/share/url?url=' + encodeURIComponent(l.g) + '&text=' + encodeURIComponent('📍 ' + p.name + '\n\nافتح بأي برنامج:\n' + l.page), '_blank');
+    else if (a === 'copy') copyText(txt);
+    else if (a === 'qr') { await closeTop(); openQR(p); }
+  };
+}
+async function askWithPhoto(p) {
+  if (!p.hasPhoto) return false;
+  var v = await dlg({ title: 'إرفاق الصورة', text: 'لهذا الدبوس صورة. هل ترسلها مع الموقع؟', cancelValue: null, buttons: [{ t: 'نعم، أرسل الصورة', v: 'y', cls: 'pri' }, { t: 'لا، بدون صورة', v: 'n' }, { t: 'إلغاء', v: null }] });
+  if (v === null) return null;
+  return v === 'y';
+}
+async function sysShare(p) {
+  var wp = await askWithPhoto(p); if (wp === null) return;
+  var txt = shareText(p), data = { text: txt };
+  if (wp) {
+    var ph = await getPhoto(p.id);
+    if (ph) {
+      var f = new File([dataURLtoBlob(ph)], safeName(p.name) + '.jpg', { type: 'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f]; else toast('جهازك لا يدعم إرسال الصورة مع النص');
+    }
+  }
+  if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== 'AbortError') { copyText(txt); } } }
+  else { copyText(txt); toast('المشاركة غير مدعومة هنا — نُسخت الرسالة'); }
+}
+async function buildPinHtml(p, withPhoto) {
+  var data = {
+    name: p.name, lat: p.lat, lon: p.lon, plus: p.plus, city: p.city, country: p.country, note: p.note, acc: p.acc || 0,
+    cat: (catOf(p.cat) || {}).n || '',
+    apps: allApps().map(function (a) { return { id: a.id, name: a.name, color: a.color, desc: a.desc, tpl: a.tpl }; })
+  };
+  if (withPhoto && p.hasPhoto) data.photo = await getPhoto(p.id);
+  return VIEWER_TPL.replace('/*%%DATA%%*/null', function () { return jsonSafe(data); });
+}
+async function shareHtml(p) {
+  var wp = await askWithPhoto(p); if (wp === null) return;
+  var html = await buildPinHtml(p, wp), name = safeName(p.name) + '.html';
+  var f = null;
+  try { f = new File([html], name, { type: 'text/html' }); } catch (e) { }
+  if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], title: p.name }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  download(name, new Blob([html], { type: 'text/html' }));
+  toast('تم تنزيل ملف الموقع');
+}
+
+/* ---------------- QR ---------------- */
+function openQR(p) {
+  var mode = 'g';
+  var el = pageLayer('رمز QR', '<div class="seg" id="qSeg"><button data-m="g" class="on">رابط Google Maps</button><button data-m="p">صفحة MD Pins</button></div>' +
+    '<div class="qrbox"><canvas id="qCv"></canvas></div><div class="tip" id="qNm" style="font-weight:700;color:var(--ink);font-size:15px"></div><div class="tip ltr" id="qLk" style="word-break:break-all;margin:6px 0 14px"></div>' +
+    '<div class="tip" id="qTx" style="margin-bottom:14px"></div>' +
+    '<div class="grid2"><button class="btn pri" id="qSave">' + ic('down') + 'حفظ الصورة</button><button class="btn" id="qShare">' + ic('share') + 'مشاركة الصورة</button></div>');
+  var np = navPin(p);
+  function link() {
+    if (mode === 'g') return MDNav.googleLink(np);
+    var lens = [50, 30, 14, 0];
+    for (var i = 0; i < lens.length; i++) { var u = MDNav.pageLink(siteBase(), np, lens[i]); if (MDCore.qr(u)) return u; }
+    return MDNav.pageLink(siteBase(), np, 0);
+  }
+  function draw() {
+    var u = link(), q = MDCore.qr(u);
+    var cv = $('#qCv', el);
+    if (!q) { $('#qTx', el).textContent = 'الرابط طويل جداً لرمز QR.'; return; }
+    var px = Math.max(4, Math.floor(1000 / (q.size + 8)));
+    MDCore.qrToCanvas(cv, q, px, '#000', '#fff');
+    $('#qNm', el).textContent = p.name; $('#qLk', el).textContent = u;
+    $('#qTx', el).textContent = mode === 'g' ? 'عند المسح يفتح الموقع في تطبيق الخرائط المتاح على الهاتف.' : 'عند المسح تفتح صفحة فيها كل برامج التوجيه ليختار منها.';
+  }
+  draw();
+  $('#qSeg', el).onclick = function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    mode = b.getAttribute('data-m');
+    el.querySelectorAll('#qSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    draw();
+  };
+  function blob() { return new Promise(function (res) { $('#qCv', el).toBlob(res, 'image/png'); }); }
+  $('#qSave', el).onclick = async function () { download('QR-' + safeName(p.name) + '.png', await blob()); toast('تم حفظ الصورة'); };
+  $('#qShare', el).onclick = async function () {
+    var b = await blob(), f = new File([b], 'QR-' + safeName(p.name) + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: p.name }); } catch (e) { } }
+    else { download(f.name, b); toast('تم حفظ الصورة'); }
+  };
+}
+
+/* ---------------- home events ---------------- */
+function bindHome() {
+  $('#bGo').onclick = function () {
+    startCapture(function (r) { openEditor({ init: { lat: r.lat, lon: r.lon, acc: r.acc, src: 'gps' }, replace: true }); });
+  };
+  $('#bAdd').onclick = function () { openEditor({}); };
+  $('#bSet').onclick = function () { openSettings(); };
+  $('#bTheme').onclick = function () { S.set.theme = isDark() ? 'light' : 'dark'; saveSet(); applyTheme(); };
+  $('#sFav').onclick = function () { S.filter = S.filter === 'fav' ? 'all' : 'fav'; renderHome(); };
+  $('#sAll').onclick = function () { S.filter = 'all'; S.q = ''; $('#q').value = ''; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  $('#q').addEventListener('input', debounce(function () { S.q = $('#q').value; renderHome(); }, 150));
+  $('#bSort').onclick = function () {
+    var order = ['near', 'new', 'name'], cur = S.set.sort === 'near' && !S.loc ? 'new' : S.set.sort;
+    var nx = order[(order.indexOf(cur) + 1) % 3];
+    if (nx === 'near' && !S.loc) { toast('حدّد موقعك أولاً لترتيب الأقرب'); refreshLoc(); nx = 'name'; }
+    S.set.sort = nx; saveSet(); renderHome();
+  };
+  $('#chips').onclick = function (ev) { var b = ev.target.closest('[data-f]'); if (!b) return; S.filter = b.getAttribute('data-f'); renderHome(); };
+  $('#list').onclick = function (ev) {
+    var c = ev.target.closest('.pcard'); if (!c) return;
+    var id = c.getAttribute('data-id');
+    if (ev.target.closest('[data-nav]')) { var p = pinById(id); if (p) openNav(p); }
+    else openDetail(id);
+  };
+  $('#list').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { var c = ev.target.closest('.pcard'); if (c) openDetail(c.getAttribute('data-id')); } });
+}
+
+/* ===== MD Pins - part 3: settings, backup/restore, cloud, updates, init ===== */
+
+/* ---------------- settings ---------------- */
+function numField(id, label, val, min, max, unit, hint) {
+  return '<label class="f">' + label + '</label><div style="display:flex;align-items:center;gap:8px"><input class="in ltr" type="number" inputmode="numeric" id="' + id + '" value="' + val + '" min="' + min + '" max="' + max + '" style="max-width:130px"><span style="color:var(--mut)">' + unit + '</span></div>' + (hint ? '<div class="tip" style="text-align:start;margin-top:4px">' + hint + '</div>' : '');
+}
+function openSettings(focus) {
+  var body =
+    '<details class="card" id="sTheme"><summary>' + ic('moon') + 'المظهر</summary><div class="in2"><div class="seg" id="thSeg"><button data-t="auto">تلقائي</button><button data-t="light">فاتح</button><button data-t="dark">ليلي</button></div></div></details>' +
+    '<details class="card" id="sApps"><summary>' + ic('nav') + 'تطبيقات التوجيه</summary><div class="in2" id="appsBox"></div></details>' +
+    '<details class="card" id="sAcc"><summary>' + ic('target') + 'الدقة والحفظ</summary><div class="in2">' +
+    numField('nMin', 'الحد الأدنى المقبول للدقة', S.set.minAcc, 5, 500, 'متر', 'إن كانت الدقة أسوأ من هذا الرقم يظهر تحذير مع خيار «حفظ رغم ذلك».') +
+    numField('nSec', 'مدة أخذ القراءات', S.set.capSecs, 3, 40, 'ثانية', 'يُختار أفضل قراءة خلال هذه المدة، وتنتهي أبكر إذا وصلت دقة ممتازة.') +
+    numField('nDup', 'مسافة تنبيه التكرار', S.set.dupM, 1, 500, 'متر', 'ينبّهك عند حفظ موقع أقرب من هذه المسافة إلى دبوس محفوظ.') +
+    '</div></details>' +
+    '<details class="card" id="sShare"><summary>' + ic('share') + 'المشاركة</summary><div class="in2"><label class="f">رابط موقع MD Pins (لصفحة «افتح بأي برنامج»)</label><input class="in ltr" id="siteU" placeholder="' + esc(siteBase()) + '" value="' + esc(S.set.siteUrl) + '"><div class="tip" style="text-align:start;margin-top:4px">يجب أن يحتوي المجلد على الملف <b>p.html</b>. اتركه فارغاً لاستعمال الرابط التلقائي.</div></div></details>' +
+    '<details class="card" id="sBak"><summary>' + ic('down') + 'النسخ الاحتياطي والاسترجاع</summary><div class="in2"><div id="bakInfo" class="tip" style="text-align:start;margin-bottom:10px"></div>' +
+    '<div class="grid2"><button class="btn pri" id="bkExp">' + ic('down') + 'تصدير نسخة</button><button class="btn" id="bkImp">' + ic('up') + 'استرجاع من ملف</button></div><input type="file" id="bkFile" accept=".json,application/json" class="hide">' +
+    numField('nRem', 'التذكير بالنسخ الاحتياطي كل', S.set.remindDays, 1, 365, 'يوم', '') +
+    '<div id="snapBox"></div></div></details>' +
+    '<details class="card" id="sCloud"><summary>' + ic('cloud') + 'السحابة (Google Drive)</summary><div class="in2">' +
+    '<label class="f">رابط تطبيق الويب (ينتهي بـ /exec)</label><input class="in ltr" id="clU" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(S.set.cloudUrl) + '">' +
+    '<label class="f">كلمة المرور</label><div style="display:flex;gap:8px"><input class="in ltr" id="clP" type="password" value="' + esc(S.set.cloudPw) + '" autocomplete="off"><button class="btn sm" id="clShow" style="min-height:48px">إظهار</button></div>' +
+    '<div class="row2" style="margin-top:6px"><div class="t"><b>مزامنة تلقائية</b><small>بعد كل تغيير وعند فتح البرنامج</small></div><button class="tg' + (S.set.cloudOn ? ' on' : '') + '" id="clOn" aria-label="مزامنة تلقائية"></button></div>' +
+    '<div class="grid2" style="margin-top:8px"><button class="btn pri" id="clSave">حفظ واختبار</button><button class="btn" id="clNow">' + ic('refresh') + 'مزامنة الآن</button></div>' +
+    '<div class="st" id="clSt" style="margin-top:8px"></div>' +
+    '<button class="btn sm" id="clHelpB" style="margin-top:10px">' + ic('info') + 'طريقة الإعداد (مرة واحدة)</button>' +
+    '<div class="help hide" id="clHelp"><ol>' +
+    '<li>افتح <b>script.google.com</b> ← «مشروع جديد» وسمّه MD Pins.</li>' +
+    '<li>احذف الكود الموجود والصق كود البرنامج (زر النسخ أدناه).</li>' +
+    '<li>غيّر كلمة المرور في أول سطر ثم احفظ.</li>' +
+    '<li>«نشر» ← «نشر جديد» ← النوع «تطبيق ويب» ← التنفيذ: <b>أنا</b> ← من يملك الوصول: <b>أي شخص</b> ← «نشر» ووافق على الصلاحيات (اختر «متقدم» ثم «الانتقال إلى MD Pins»).</li>' +
+    '<li>انسخ رابط تطبيق الويب والصقه هنا مع كلمة المرور نفسها.</li>' +
+    '<li>اضغط «حفظ واختبار» ثم «مزامنة الآن».</li></ol>' +
+    '<button class="btn sm" id="clCode">' + ic('copy') + 'نسخ كود Apps Script</button></div></div></details>' +
+    '<button class="btn" id="sAbout" style="margin-top:6px">' + ic('info') + 'حول MD Pins</button>';
+  var el = pageLayer('الإعدادات', body, {});
+  var $s = function (s) { return $(s, el); };
+
+  // theme
+  function drawTheme() { el.querySelectorAll('#thSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === S.set.theme); }); }
+  drawTheme();
+  $s('#thSeg').onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; S.set.theme = b.getAttribute('data-t'); saveSet(); applyTheme(); drawTheme(); };
+
+  // apps
+  function drawApps() {
+    var h = '', hid = S.set.hidden || [];
+    MDNav.BUILTIN.forEach(function (a) {
+      h += '<div class="row2"><div class="t"><b>' + esc(a.name) + '</b><small>' + esc(a.desc || '') + '</small></div><button class="tg' + (hid.indexOf(a.id) < 0 ? ' on' : '') + '" data-h="' + a.id + '" aria-label="إظهار"></button></div>';
+    });
+    (S.set.apps || []).forEach(function (a) {
+      h += '<div class="row2"><div class="t"><b>' + esc(a.name) + '</b><small class="ltr" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(a.tpl) + '</small></div><button class="btn sm" data-e="' + esc(a.id) + '">تعديل</button><button class="btn sm bad" data-d="' + esc(a.id) + '">حذف</button></div>';
+    });
+    h += '<button class="btn" id="addApp" style="margin-top:10px">' + ic('plus') + 'إضافة تطبيق توجيه</button>';
+    $s('#appsBox').innerHTML = h;
+  }
+  drawApps();
+  $s('#appsBox').onclick = async function (ev) {
+    var t = ev.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-h')) {
+      var id = t.getAttribute('data-h'), hid = S.set.hidden || [], i = hid.indexOf(id);
+      if (i >= 0) hid.splice(i, 1); else hid.push(id);
+      S.set.hidden = hid; saveSet(); t.classList.toggle('on', i >= 0);
+    } else if (t.id === 'addApp') openAppForm(null, drawApps);
+    else if (t.hasAttribute('data-e')) openAppForm((S.set.apps || []).filter(function (a) { return a.id === t.getAttribute('data-e'); })[0], drawApps);
+    else if (t.hasAttribute('data-d')) {
+      var v = await dlg({ title: 'حذف التطبيق؟', buttons: [{ t: 'حذف', v: 'y', cls: 'bad' }, { t: 'إلغاء', v: null }] });
+      if (v === 'y') { S.set.apps = S.set.apps.filter(function (a) { return a.id !== t.getAttribute('data-d'); }); saveSet(true); Cloud.dirty(); drawApps(); }
+    }
+  };
+
+  // numbers
+  function bindNum(id, key, min, max) {
+    $s('#' + id).addEventListener('change', function () {
+      var v = parseInt(this.value, 10); if (isNaN(v)) v = DEF_SET[key];
+      v = Math.max(min, Math.min(max, v)); this.value = v; S.set[key] = v; saveSet(); renderHome();
+    });
+  }
+  bindNum('nMin', 'minAcc', 5, 500); bindNum('nSec', 'capSecs', 3, 40); bindNum('nDup', 'dupM', 1, 500); bindNum('nRem', 'remindDays', 1, 365);
+  $s('#siteU').addEventListener('change', function () { S.set.siteUrl = this.value.trim(); saveSet(); });
+
+  // backup
+  function drawBak() {
+    $s('#bakInfo').textContent = 'آخر نسخة احتياطية: ' + (S.set.lastBackup ? dateTimeStr(S.set.lastBackup) + ' (' + ago(S.set.lastBackup) + ')' : 'لم تؤخذ بعد') + ' — تُحسب نسخة السحابة أيضاً.';
+    Store.all('snaps').then(function (arr) {
+      arr.sort(function (a, b) { return b.t - a.t; });
+      var h = '';
+      if (arr.length) {
+        h = '<div class="tip" style="text-align:start;margin:14px 0 6px;font-weight:700;color:var(--ink)">نسخ تلقائية قبل الاسترجاع</div>';
+        arr.forEach(function (s) { h += '<div class="row2"><div class="t"><b>' + dateTimeStr(s.t) + '</b><small>' + s.n + ' دبوس</small></div><button class="btn sm" data-s="' + s.t + '">استرجاع</button></div>'; });
+      }
+      var box = $s('#snapBox'); if (box) { box.innerHTML = h; box._arr = arr; }
+    });
+  }
+  drawBak();
+  $s('#bkExp').onclick = async function () { await exportBackup(); drawBak(); };
+  $s('#bkImp').onclick = function () { $s('#bkFile').click(); };
+  $s('#bkFile').onchange = function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (f) importBackupFile(f).then(drawBak);
+  };
+  $s('#snapBox').onclick = async function (ev) {
+    var b = ev.target.closest('[data-s]'); if (!b) return;
+    var snap = ($s('#snapBox')._arr || []).filter(function (s) { return String(s.t) === b.getAttribute('data-s'); })[0];
+    if (!snap) return;
+    var v = await dlg({ title: 'استرجاع هذه النسخة؟', text: 'ستحل بيانات النسخة محل البيانات الحالية (تؤخذ نسخة تلقائية جديدة أولاً).', buttons: [{ t: 'استرجاع', v: 'y', cls: 'pri' }, { t: 'إلغاء', v: null }] });
+    if (v === 'y') { await restoreFromObj(JSON.parse(snap.json), 'replace'); drawBak(); }
+  };
+
+  // cloud
+  var clSt = $s('#clSt'); Cloud.statusEl = clSt; Cloud.refreshStatus();
+  $s('#clShow').onclick = function () { var i = $s('#clP'); i.type = i.type === 'password' ? 'text' : 'password'; this.textContent = i.type === 'password' ? 'إظهار' : 'إخفاء'; };
+  $s('#clOn').onclick = function () { S.set.cloudOn = !S.set.cloudOn; this.classList.toggle('on', S.set.cloudOn); saveSet(); };
+  $s('#clHelpB').onclick = function () { $s('#clHelp').classList.toggle('hide'); };
+  $s('#clCode').onclick = function () { copyText(GAS_CODE); };
+  $s('#clSave').onclick = async function () {
+    S.set.cloudUrl = $s('#clU').value.trim(); S.set.cloudPw = $s('#clP').value; saveSet();
+    if (!S.set.cloudUrl || !S.set.cloudPw) { Cloud.setStatus('أدخل الرابط وكلمة المرور', 'er'); return; }
+    await Cloud.test();
+  };
+  $s('#clNow').onclick = function () {
+    S.set.cloudUrl = $s('#clU').value.trim(); S.set.cloudPw = $s('#clP').value; saveSet();
+    Cloud.sync(true);
+  };
+  $s('#sAbout').onclick = openAbout;
+  window.addEventListener('popstate', function cl() { if (!el.parentNode) { Cloud.statusEl = null; window.removeEventListener('popstate', cl); } });
+
+  if (focus) { var d = $s('#s' + focus.charAt(0).toUpperCase() + focus.slice(1)); if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ block: 'start' }); }, 260); } }
+}
+
+/* ---- add / edit custom navigation app ---- */
+function openAppForm(app, done) {
+  var body =
+    '<label class="f">اسم التطبيق</label><input class="in" id="afN" placeholder="مثال: دهليز" value="' + esc(app ? app.name : '') + '">' +
+    '<label class="f">صيغة الرابط</label><input class="in ltr" id="afT" placeholder="https://dahliz.app/p?lat={lat}&lon={lon}&n={name}" value="' + esc(app ? app.tpl : '') + '">' +
+    '<div class="st" id="afSt"></div>' +
+    '<div class="grid2" style="margin-top:8px"><button class="btn sm" id="afAuto" style="width:100%">تحويل تلقائي للرابط الملصوق</button><button class="btn sm" id="afTest" style="width:100%">تجربة</button></div>' +
+    '<button class="btn sm" id="afHelpB" style="margin-top:10px">' + ic('info') + 'كيف أضيف أي تطبيق؟</button>' +
+    '<div class="help hide" id="afHelp"><b>ثلاث خطوات:</b><ol>' +
+    '<li>في تطبيق التوجيه اختر أي مكان واضغط «مشاركة» ثم «نسخ الرابط».</li>' +
+    '<li>الصق الرابط في خانة «صيغة الرابط» واضغط <b>«تحويل تلقائي»</b>، فيستبدل الإحداثيات بـ <code>{lat}</code> و<code>{lon}</code> والاسم بـ <code>{name}</code>. أو عدّلها بيدك.</li>' +
+    '<li>اضغط «تجربة» للتأكد أن الموقع يفتح، ثم «حفظ».</li></ol>' +
+    'مثال جاهز (دهليز):<br><code>https://dahliz.app/p?lat={lat}&lon={lon}&n={name}</code><br><button class="btn sm" id="afEx" style="margin-top:8px">نسخ المثال</button>' +
+    '<div style="margin-top:8px">الكلمات المتاحة: <code>{lat}</code> <code>{lon}</code> <code>{latlon}</code> <code>{name}</code> <code>{plus}</code></div></div>' +
+    '<div class="grid2" style="margin-top:18px"><button class="btn pri" id="afSave">' + ic('check') + 'حفظ</button><button class="btn" id="afCancel">إلغاء</button></div>';
+  var el = pageLayer(app ? 'تعديل تطبيق توجيه' : 'إضافة تطبيق توجيه', body, {});
+  var $a = function (s) { return $(s, el); };
+  function st(m, c) { var s = $a('#afSt'); s.textContent = m || ''; s.className = 'st' + (c ? ' ' + c : ''); }
+  function autoTpl(u) {
+    var n = 0;
+    u = u.replace(/-?\d{1,3}\.\d{3,}/g, function (m) { n++; return n === 1 ? '{lat}' : (n === 2 ? '{lon}' : m); });
+    u = u.replace(/([?&](?:n|name|title|label)=)[^&#]*/i, '$1{name}');
+    return { u: u, n: n };
+  }
+  $a('#afAuto').onclick = function () {
+    var r = autoTpl($a('#afT').value.trim());
+    if (r.n < 2) { st('لم أجد إحداثيات (أرقاماً عشرية) داخل الرابط. اكتب {lat} و{lon} بيدك.', 'er'); return; }
+    $a('#afT').value = r.u; st('تم التحويل ✓ — اضغط «تجربة» للتأكد', 'ok');
+  };
+  $a('#afTest').onclick = function () {
+    var t = $a('#afT').value.trim();
+    if (!/\{lat\}.*\{lon\}|\{latlon\}/.test(t)) { st('الصيغة يجب أن تحتوي {lat} و{lon} (أو {latlon}).', 'er'); return; }
+    var ref = S.loc || { lat: 33.3152, lon: 44.3661 };
+    MDNav.open({ id: 'test', tpl: t }, { lat: ref.lat, lon: ref.lon, name: 'تجربة', plus: MDOlc.encode(ref.lat, ref.lon, 11) });
+  };
+  $a('#afHelpB').onclick = function () { $a('#afHelp').classList.toggle('hide'); };
+  $a('#afEx').onclick = function () { copyText('https://dahliz.app/p?lat={lat}&lon={lon}&n={name}'); };
+  $a('#afCancel').onclick = function () { history.back(); };
+  $a('#afSave').onclick = async function () {
+    var n = $a('#afN').value.trim(), t = $a('#afT').value.trim();
+    if (!n) { st('اكتب اسم التطبيق', 'er'); return; }
+    if (!/\{lat\}.*\{lon\}|\{latlon\}/.test(t)) { st('الصيغة يجب أن تحتوي {lat} و{lon} (أو {latlon}). جرّب «تحويل تلقائي».', 'er'); return; }
+    if (!S.set.apps) S.set.apps = [];
+    if (app) { app.name = n; app.tpl = t; }
+    else S.set.apps.push({ id: 'a' + uid(), name: n, tpl: t, color: PALETTE[(S.set.apps.length + 3) % PALETTE.length] });
+    saveSet(true); Cloud.dirty();
+    await closeTop(); if (done) done(); toast('تم حفظ التطبيق');
+  };
+}
+
+/* ---- about ---- */
+function openAbout() {
+  pageLayer('حول', '<div class="sig"><svg class="lg" viewBox="0 0 24 24"><use href="#logo2"/></svg><h1>MD Pins</h1><div class="ver">الإصدار ' + VER + '</div>' +
+    '<div class="md">MD</div><div class="ct2">للتواصل</div>' +
+    '<a class="li" href="tel:+9647704990645">+9647704990645</a>' +
+    '<a class="li" href="mailto:mustafa74269@gmail.com">mustafa74269@gmail.com</a></div>', {});
+}
+
+/* ---------------- backup / restore ---------------- */
+async function collectBackup() {
+  var pins = [], live = livePins();
+  for (var i = 0; i < live.length; i++) {
+    var p = JSON.parse(JSON.stringify(live[i])); delete p.photoDirty;
+    if (p.hasPhoto) { var ph = await getPhoto(p.id); if (ph) p.photo = ph; }
+    pins.push(p);
+  }
+  var set = JSON.parse(JSON.stringify(S.set));
+  return { app: 'MD Pins', format: 1, ver: VER, exportedAt: now(), pins: pins, settings: set };
+}
+async function exportBackup() {
+  var b = await collectBackup();
+  download('MD-Pins-' + dateStr(now()) + '.json', new Blob([JSON.stringify(b)], { type: 'application/json' }));
+  S.set.lastBackup = now(); saveSet(); renderHome();
+  toast('تم تنزيل النسخة الاحتياطية (' + b.pins.length + ' دبوس)');
+}
+async function autoSnapshot(tag) {
+  var b = await collectBackup(), json = JSON.stringify(b), t = now();
+  try { await Store.put('snaps', String(t), { t: t, tag: tag, n: b.pins.length, json: json }); } catch (e) { }
+  try {
+    var ks = await Store.keys('snaps'); ks.sort();
+    while (ks.length > 3) { await Store.del('snaps', ks.shift()); }
+  } catch (e) { }
+  var d = new Date(t);
+  download('MD-Pins-before-restore-' + dateStr(t) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json', new Blob([json], { type: 'application/json' }));
+}
+function importBackupFile(f) {
+  return new Promise(function (res) {
+    var rd = new FileReader();
+    rd.onerror = function () { toast('تعذّر قراءة الملف'); res(); };
+    rd.onload = async function () {
+      var b; try { b = JSON.parse(rd.result); } catch (e) { b = null; }
+      if (!b || b.app !== 'MD Pins' || !Array.isArray(b.pins)) { await dlg({ title: 'ملف غير صالح', text: 'هذا ليس ملف نسخة احتياطية من MD Pins.', buttons: [{ t: 'حسناً', v: 1 }] }); res(); return; }
+      var withPh = b.pins.filter(function (p) { return p.photo; }).length;
+      var v = await dlg({
+        title: 'استرجاع النسخة الاحتياطية', cancelValue: null,
+        text: 'الملف يحتوي ' + b.pins.length + ' دبوس' + (withPh ? ' (منها ' + withPh + ' بصور)' : '') + '، بتاريخ ' + dateTimeStr(b.exportedAt || now()) + '.\n\n«دمج»: يضيف الجديد ويحدّث الأحدث ويُبقي ما عندك.\n«استبدال»: تصبح بياناتك مطابقة للنسخة.\nتؤخذ نسخة تلقائية من بياناتك الحالية قبل أي استرجاع.',
+        buttons: [{ t: 'دمج', v: 'merge', cls: 'pri' }, { t: 'استبدال', v: 'replace' }, { t: 'إلغاء', v: null }]
+      });
+      if (v) await restoreFromObj(b, v);
+      res();
+    };
+    rd.readAsText(f);
+  });
+}
+async function restoreFromObj(b, mode) {
+  toast('جارٍ الاسترجاع…');
+  try { await autoSnapshot('before-restore'); } catch (e) { }
+  var seen = {}, added = 0, upd = 0, i;
+  for (i = 0; i < b.pins.length; i++) {
+    var p = b.pins[i];
+    if (!p || !p.id || !MDCore.validLL(p.lat, p.lon)) continue;
+    var photo = p.photo; delete p.photo; delete p.photoDirty;
+    seen[p.id] = 1;
+    var ex = pinById(p.id);
+    if (mode === 'merge' && ex && !ex.deleted && (ex.updated || 0) >= (p.updated || 0)) continue;
+    // a pin deleted locally comes back when restoring from a file (recovery is the point of a backup)
+    p.deleted = false; p.updated = (mode === 'replace' || (ex && ex.deleted)) ? now() : (p.updated || now());
+    if (photo) { try { await Store.put('photos', p.id, photo); p.hasPhoto = true; p.photoDirty = true; p.photoV = now(); } catch (e) { } }
+    if (ex) upd++; else added++;
+    upsertPin(p); await Store.put('pins', p.id, p);
+  }
+  if (mode === 'replace') {
+    for (i = 0; i < S.pins.length; i++) {
+      var q = S.pins[i];
+      if (!q.deleted && !seen[q.id]) { q.deleted = true; q.updated = now(); await Store.put('pins', q.id, q); }
+    }
+  }
+  var bs = b.settings || {};
+  if (mode === 'replace') {
+    var keep = { lastSync: S.set.lastSync, firstUse: S.set.firstUse };
+    S.set = Object.assign({}, DEF_SET, S.set, bs, keep);
+  } else {
+    var have = {}; (S.set.cats || []).forEach(function (c) { have[c.id] = 1; });
+    if (bs.cats && bs.cats.length) {
+      if (!S.set.cats) S.set.cats = DEF_CATS.map(function (c) { return { id: c.id, n: c.n, c: c.c }; });
+      S.set.cats.forEach(function (c) { have[c.id] = 1; });
+      bs.cats.forEach(function (c) { if (!have[c.id]) S.set.cats.push(c); });
+    }
+    var ha = {}; (S.set.apps || []).forEach(function (a) { ha[a.id] = 1; });
+    (bs.apps || []).forEach(function (a) { if (!ha[a.id]) { S.set.apps = S.set.apps || []; S.set.apps.push(a); } });
+  }
+  S.set.sU = now(); await saveSet(); applyTheme(); renderHome(); Cloud.dirty();
+  toast('تم الاسترجاع: ' + added + ' جديد، ' + upd + ' محدّث');
+}
+
+/* ---------------- cloud (Google Drive via Apps Script) ---------------- */
+var Cloud = {
+  timer: null, busy: false, statusEl: null, msg: '', cls: '',
+  setStatus: function (m, c) { this.msg = m; this.cls = c || ''; if (this.statusEl) { this.statusEl.textContent = m; this.statusEl.className = 'st ' + (c || ''); } },
+  refreshStatus: function () {
+    if (this.busy) return;
+    var s = S.set;
+    this.setStatus(s.cloudUrl && s.cloudPw ? ('آخر مزامنة: ' + (s.lastSync ? dateTimeStr(s.lastSync) + ' (' + ago(s.lastSync) + ')' : 'لم تتم بعد')) : 'غير مُعدّة بعد', '');
+  },
+  ready: function () { return !!(S.set && S.set.cloudUrl && S.set.cloudPw); },
+  dirty: function () {
+    if (!this.ready() || !S.set.cloudOn) return;
+    var self = this; clearTimeout(this.timer);
+    this.timer = setTimeout(function () { self.sync(false); }, 7000);
+  },
+  post: function (payload, ms) {
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var to = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 60000);
+    payload.pw = S.set.cloudPw;
+    return fetch(S.set.cloudUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(to); return j; }, function (e) { clearTimeout(to); throw e; });
+  },
+  friendly: function (e) {
+    var m = String(e && e.message || e);
+    if (m === 'auth') return 'كلمة المرور غير صحيحة';
+    if (/Failed to fetch|NetworkError|abort|Load failed/i.test(m)) return 'تعذّر الوصول: تحقق من الرابط ومن الإنترنت، وأن النشر «أي شخص»';
+    return 'خطأ: ' + m.slice(0, 80);
+  },
+  test: async function () {
+    if (!navigator.onLine) { this.setStatus('لا يوجد إنترنت', 'er'); return false; }
+    this.setStatus('جارٍ الاختبار…', '');
+    try {
+      var r = await this.post({ action: 'ping' }, 25000);
+      if (!r.ok) throw new Error(r.err || 'خطأ');
+      this.setStatus('الاتصال ناجح ✓', 'ok'); toast('الاتصال بالسحابة ناجح'); return true;
+    } catch (e) { this.setStatus(this.friendly(e), 'er'); return false; }
+  },
+  meta: function (p) { var c = JSON.parse(JSON.stringify(p)); delete c.photoDirty; return c; },
+  sync: async function (manual) {
+    var self = this, set = S.set;
+    if (this.busy) return;
+    if (!this.ready()) { if (manual) toast('أدخل رابط السحابة وكلمة المرور أولاً'); return; }
+    if (!navigator.onLine) { if (manual) toast('لا يوجد إنترنت'); this.setStatus('لا يوجد إنترنت — ستتم المزامنة لاحقاً', 'er'); return; }
+    this.busy = true; this.setStatus('جارٍ المزامنة…', '');
+    try {
+      var i, p;
+      for (i = 0; i < S.pins.length; i++) {
+        p = S.pins[i];
+        if (p.photoDirty && p.hasPhoto && !p.deleted) {
+          var ph = await getPhoto(p.id);
+          if (ph) {
+            var pr = await this.post({ action: 'photoPut', id: p.id, v: p.photoV, data: ph }, 120000);
+            if (!pr.ok) throw new Error(pr.err || 'photo');
+          }
+          p.photoDirty = false; await Store.put('pins', p.id, p);
+        }
+      }
+      var r = await this.post({ action: 'sync', pins: S.pins.map(this.meta), cats: set.cats, apps: set.apps || [], sU: set.sU || 0 }, 90000);
+      if (!r.ok) throw new Error(r.err || 'sync');
+      var need = [], d = r.data || {};
+      (d.pins || []).forEach(function (rp) {
+        var lp = pinById(rp.id);
+        if (!lp || (rp.updated || 0) > (lp.updated || 0)) {
+          var m = Object.assign({}, rp); if (lp && lp.photoDirty) m.photoDirty = true;
+          upsertPin(m); Store.put('pins', m.id, m);
+          if (m.hasPhoto && !m.deleted && (!lp || (lp.photoV || 0) < (m.photoV || 0))) need.push(m.id);
+        } else if (lp.hasPhoto && !lp.deleted) {
+          /* local newer or same: make sure photo exists locally */
+        }
+      });
+      if ((d.sU || 0) > (set.sU || 0)) { set.cats = d.cats || null; set.apps = d.apps || []; set.sU = d.sU; }
+      for (i = 0; i < S.pins.length; i++) {
+        p = S.pins[i];
+        if (p.hasPhoto && !p.deleted && need.indexOf(p.id) < 0) { var has = await getPhoto(p.id); if (!has) need.push(p.id); }
+      }
+      for (i = 0; i < need.length; i++) {
+        var gr = await this.post({ action: 'photoGet', id: need[i] }, 120000);
+        if (gr.ok && gr.data) await Store.put('photos', need[i], gr.data);
+      }
+      set.lastSync = now(); set.lastBackup = now(); await saveSet(); renderHome();
+      this.busy = false; this.setStatus('تمت المزامنة ✓ ' + dateTimeStr(set.lastSync), 'ok');
+      if (manual) toast('تمت المزامنة مع السحابة');
+    } catch (e) {
+      this.busy = false; this.setStatus(this.friendly(e), 'er');
+      if (manual) toast(this.friendly(e));
+    }
+    this.busy = false;
+  }
+};
+
+/* ---------------- background: improve names when online ---------------- */
+var refining = false;
+async function refineNames() {
+  if (refining || !navigator.onLine) return; refining = true;
+  try {
+    var todo = livePins().filter(function (p) { return p.geo !== 'osm' && p.geo !== 'man'; }).slice(0, 15);
+    for (var i = 0; i < todo.length; i++) {
+      var p = todo[i], r = await osmGeo(p.lat, p.lon);
+      if (r && (r.city || r.country)) { p.city = r.city; p.country = r.country; p.geo = 'osm'; await persistPin(p); }
+      await wait(1300);
+    }
+    if (todo.length) renderHome();
+  } catch (e) { }
+  refining = false;
+}
+
+/* ---------------- updates (service worker) ---------------- */
+function flushUpdate() {
+  if (S.pendingUpdate && layers.length === 0 && !exiting) { S.pendingUpdate = false; location.reload(); }
+}
+function initSW() {
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  navigator.serviceWorker.register('sw.js').catch(function () { });
+  navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'UPDATED') { S.pendingUpdate = true; flushUpdate(); }
+  });
+}
+
+/* ---------------- init ---------------- */
+async function init() {
+  try { var tt = localStorage.getItem('mdp.theme'); if (tt) { S.set = { theme: tt }; applyTheme(); S.set = null; } } catch (e) { }
+  await Store.open();
+  var saved = await Store.get('kv', 'settings').catch(function () { return null; });
+  S.set = Object.assign({}, DEF_SET, saved || {});
+  if (!Array.isArray(S.set.hidden)) S.set.hidden = [];
+  if (!Array.isArray(S.set.apps)) S.set.apps = [];
+  S.pins = (await Store.all('pins').catch(function () { return []; })) || [];
+  if (!S.set.firstUse) { S.set.firstUse = S.pins.length ? now() : 0; }
+  applyTheme(); initHistory(); bindHome(); renderHome();
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
+  if (Store.isLS()) toast('تنبيه: التخزين المتقدم غير متاح، تُحفظ البيانات بشكل محدود. خذ نسخة احتياطية.');
+  refreshLoc();
+  initSW();
+  if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { } }
+  window.addEventListener('online', function () { Cloud.dirty(); setTimeout(refineNames, 3000); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      renderHome();
+      if (Cloud.ready() && S.set.cloudOn && now() - (S.set.lastSync || 0) > 600000) Cloud.sync(false);
+    }
+  });
+  setTimeout(refineNames, 4000);
+  if (Cloud.ready() && S.set.cloudOn) setTimeout(function () { Cloud.sync(false); }, 2500);
+}
+init();
+
+</script>
+</body>
+</html>
