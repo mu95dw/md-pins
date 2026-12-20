@@ -1,0 +1,10 @@
+{
+  "phone": {
+    "version": "1.6.0",
+    "url": "https://github.com/mu95dw/md-pins/releases/download/latest/MD-Pins.apk"
+  },
+  "car": {
+    "version": "1.0.0",
+    "url": "https://github.com/mu95dw/md-pins/releases/download/latest/MD-Pins-4Car.apk"
+  }
+}
