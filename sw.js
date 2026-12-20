@@ -1,7 +1,7 @@
 /* MD Pins service worker - offline first with automatic update.
    Strategy: serve from cache instantly; in the background fetch the new version,
    and when its content changed, replace the cache and tell the page to reload. */
-var CACHE = 'mdpins-v1.5.7';
+var CACHE = 'mdpins-v1.5.8';
 var CORE = ['./', 'index.html', 'p.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
