@@ -37,6 +37,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ib.dk{background:var(--card2);color:var(--ink)}
 .hint{position:relative;margin-top:14px;font-size:13px;opacity:.95;min-height:20px}
 .gpsbar{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:13px;background:#FFE3E8;color:#B30F31;font-weight:800;font-size:14.5px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.gpsbar-btn{margin-inline-start:auto;border:1px solid #B30F31;background:#fff;color:#B30F31;border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex:none}
 .gpsbar svg{width:20px;height:20px;flex:none}
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:-72px;z-index:2}
 .go{position:relative;width:132px;height:132px;border-radius:50%;background:linear-gradient(145deg,var(--amb),var(--amb2));color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(255,138,0,.45),0 0 0 7px var(--bg);isolation:isolate}
@@ -269,6 +270,7 @@ details.card>.in2{padding:0 14px 14px}
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
@@ -301,7 +303,7 @@ details.card>.in2{padding:0 14px 14px}
       <button class="ib" id="bSet" aria-label="الإعدادات"><svg class="i"><use href="#i-gear"/></svg></button>
     </div>
     <div class="hint" id="hint"></div>
-    <div class="gpsbar hide" id="gpsBar" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#logo2"/></svg><span>يرجى تشغيل الموقع GPS</span></div>
+    <div class="gpsbar hide" id="gpsBar" role="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#logo2"/></svg><span>يرجى تشغيل الموقع GPS</span><button class="gpsbar-btn" id="gpsBarBtn">إعدادات الموقع</button></div>
   </header>
   <div class="hero">
     <button class="go" id="bGo" aria-label="موقعي الآن"><svg class="i"><use href="#i-target"/></svg></button>
@@ -1097,7 +1099,7 @@ var DEF_CATS = [
 ];
 var DEF_SET = {
   theme: 'auto', minAcc: 30, capSecs: 8, dupM: 10, siteUrl: DEFAULT_SITE, appUrl: DEFAULT_SITE, cloudUrl: '', cloudPw: '', cloudOn: true,
-  lastSync: 0, lastBackup: 0, remindDays: 30, firstUse: 0, hidden: [], lastNav: '', sort: 'near', cats: null, apps: [], sU: 0, catRecent: []
+  lastSync: 0, lastBackup: 0, remindDays: 30, firstUse: 0, hidden: [], lastNav: '', sort: 'near', cats: null, apps: [], sU: 0, catRecent: [], waApp: 'personal', lockOn: false
 };
 
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -1134,6 +1136,29 @@ function download(name, blob) {
   document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
 }
+/* Native APK bridge (same file in link and APK; functions work where they can). */
+function hasBridge() { return !!(window.AndroidBridge && AndroidBridge.isNative); }
+function openLocSettings() {
+  if (hasBridge() && AndroidBridge.openLocationSettings) { AndroidBridge.openLocationSettings(); return; }
+  dlg({ title: 'إعدادات الموقع', text: 'من إعدادات هاتفك فعّل الموقع GPS و«دقة الموقع» (Location Accuracy)، ثم عد إلى البرنامج وسيكمل وحده.', buttons: [{ t: 'حسناً', v: 1, cls: 'pri' }] });
+}
+function pushNotifState() {
+  if (!hasBridge() || !AndroidBridge.updateNotifData || !S.set) return;
+  try {
+    AndroidBridge.updateNotifData(JSON.stringify({
+      pins: livePins().length, lastBackup: S.set.lastBackup || 0, firstUse: S.set.firstUse || 0,
+      remindDays: S.set.remindDays || 30, lastSync: S.set.lastSync || 0,
+      cloudReady: (typeof Cloud !== 'undefined' && Cloud.ready()) ? 1 : 0,
+      cloudOn: S.set.cloudOn ? 1 : 0,
+      syncBad: (typeof Cloud !== 'undefined' && (Cloud.failed || Cloud.pending)) ? 1 : 0
+    }));
+  } catch (e) { }
+}
+window.__mdSetLockState = function (on) {
+  if (!S.set) return;
+  S.set.lockOn = !!on;
+  var t = document.getElementById('lockTg'); if (t) t.classList.toggle('on', !!on);
+};
 function safeName(s) { return String(s || 'pin').replace(/[\\/:*?"<>|#&'%\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40) || 'pin'; }
 function dataURLtoBlob(u) {
   var p = u.split(','), mime = (p[0].match(/:(.*?);/) || [0, 'image/jpeg'])[1], bin = atob(p[1]), n = bin.length, a = new Uint8Array(n);
@@ -1335,6 +1360,7 @@ function askExit() {
     .then(function (v) { if (v === 'x') doExit(); });
 }
 function doExit() {
+  if (hasBridge() && AndroidBridge.exitApp) { AndroidBridge.exitApp(); return; }
   exiting = true;
   try { history.go(-1); } catch (e) { }
   setTimeout(function () { try { window.close(); } catch (e) { } history.back(); }, 150);
@@ -1483,13 +1509,14 @@ function startCapture(cb) {
     '<div class="panel"><div class="grab"></div><h3>تحديد موقعك بدقة</h3>' +
     '<div class="acc" id="cAcc"><div class="big" id="cBig">…</div><small id="cTxt">جارٍ تحديد الموقع… 0 ث</small></div>' +
     '<div class="prog"><i id="cPr"></i></div><div class="tip ltr" id="cCo"></div>' +
-    '<div class="grid3 capbtns" style="margin-top:14px"><button class="btn amb" id="cNow" disabled>حفظ الآن</button><button class="btn pri" id="cShare" disabled>' + ic('share') + 'مشاركة موقعي</button><button class="btn" id="cCancel">إلغاء</button></div></div>');
+    '<div class="grid3 capbtns" style="margin-top:14px"><button class="btn amb" id="cNow" disabled>حفظ الآن</button><button class="btn pri" id="cShare" disabled>' + ic('share') + 'مشاركة موقعي</button><button class="btn" id="cCancel">إلغاء</button></div><button class="btn sm hide" id="cLocSet" style="margin-top:10px;width:100%">فتح إعدادات الموقع ودقته</button></div>');
   var readings = [], best = null, wid = null, timer = null, t0 = 0, finished = false, closed = false, alertShown = false;
   function stop() { if (wid != null) { try { navigator.geolocation.clearWatch(wid); } catch (e) { } wid = null; } clearInterval(timer); timer = null; }
   function gpsAlert(msg) {
     var big = $('#cBig', el), acc = $('#cAcc', el), txt = $('#cTxt', el);
     if (!big || best || closed) return;
     alertShown = true; setGpsBar(true);
+    var lb = $('#cLocSet', el); if (lb) lb.classList.remove('hide');
     big.textContent = '—'; acc.className = 'acc r';
     txt.textContent = msg; txt.style.color = 'var(--bad)'; txt.style.fontWeight = '700';
     $('#cNow', el).disabled = true; $('#cShare', el).disabled = true;
@@ -1584,6 +1611,7 @@ function startCapture(cb) {
     closeTop().then(function () { openShare(temp); });
   };
   $('#cCancel', el).onclick = function () { history.back(); };
+  $('#cLocSet', el).onclick = function () { openLocSettings(); };
   begin();
 }
 
@@ -2091,8 +2119,8 @@ function openShare(p) {
     var a = b.getAttribute('data-a'), txt = shareText(p), l = shareLinks(p);
     if (a === 'sys') sysShare(p);
     else if (a === 'html') shareHtml(p);
-    else if (a === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
-    else if (a === 'tg') window.open('https://t.me/share/url?url=' + encodeURIComponent(l.g) + '&text=' + encodeURIComponent('📍 ' + p.name + '\n\nافتح بأي برنامج:\n' + l.page), '_blank');
+    else if (a === 'wa') { if (hasBridge() && AndroidBridge.shareWhatsApp) AndroidBridge.shareWhatsApp(txt, S.set.waApp || 'personal'); else window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank'); }
+    else if (a === 'tg') { var tgTxt = '📍 ' + p.name + '\n' + l.g + '\n\nافتح بأي برنامج:\n' + l.page; if (hasBridge() && AndroidBridge.shareTelegram) AndroidBridge.shareTelegram(tgTxt); else window.open('https://t.me/share/url?url=' + encodeURIComponent(l.g) + '&text=' + encodeURIComponent('📍 ' + p.name + '\n\nافتح بأي برنامج:\n' + l.page), '_blank'); }
     else if (a === 'copy') copyText(txt);
     else if (a === 'qr') { await closeTop(); openQR(p); }
   };
@@ -2115,6 +2143,13 @@ async function sysShare(p) {
     if (f) {
       if (navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f]; else toast('جهازك لا يدعم إرسال الصورة مع النص');
     }
+  }
+  if (hasBridge() && AndroidBridge.shareText) {
+    if (wp && data.files && data.files[0]) {
+      var ph2 = p._photoData || await getPhoto(p.id);
+      if (ph2 && AndroidBridge.shareFile) { AndroidBridge.shareFile(safeName(p.name) + '.jpg', 'image/jpeg', ph2.split(',')[1] || '', txt); return; }
+    }
+    AndroidBridge.shareText(txt); return;
   }
   if (navigator.share) { try { await navigator.share(data); } catch (e) { if (e && e.name !== 'AbortError') { copyText(txt); } } }
   else { copyText(txt); toast('المشاركة غير مدعومة هنا — نُسخت الرسالة'); }
@@ -2142,6 +2177,10 @@ async function shareHtml(p) {
   var name = safeName(p.name) + '.html';
   var f = prep ? (wp ? prep.htmlFileWith : prep.htmlFileWithout) : null;
   if (!f) { try { f = new File([html], name, { type: 'text/html' }); } catch (e) { f = null; } }
+  if (hasBridge() && AndroidBridge.shareFile) {
+    AndroidBridge.shareFile(name, 'text/html', btoa(unescape(encodeURIComponent(html))), '📍 ' + p.name);
+    return;
+  }
   if (f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
     try { await navigator.share({ files: [f], title: p.name }); return; }
     catch (e) { if (e && e.name === 'AbortError') return; }
@@ -2234,6 +2273,12 @@ function openQR(p) {
   $('#qShare', el).onclick = async function () {
     var b = await shareBlob();
     if (!b) { toast('تعذّر تجهيز صورة QR'); return; }
+    if (hasBridge() && AndroidBridge.shareFile) {
+      var rd = new FileReader();
+      rd.onloadend = function () { var str = String(rd.result); AndroidBridge.shareFile('md-pins-qr.jpg', 'image/jpeg', str.substring(str.indexOf(',') + 1), '📍 ' + p.name + '\n' + link()); };
+      rd.readAsDataURL(b);
+      return;
+    }
     var isJpg = b.type === 'image/jpeg';
     var f = new File([b], 'md-pins-qr.' + (isJpg ? 'jpg' : 'png'), { type: b.type || 'image/jpeg' });
     var txt = '📍 ' + p.name + '\n' + link();
@@ -2316,6 +2361,8 @@ function setupPullRefresh() {
 
 /* ---------------- home events ---------------- */
 function bindHome() {
+  var gb = $('#gpsBarBtn'); if (gb) gb.onclick = function () { openLocSettings(); };
+  window.__mdQuickCapture = function () { if (!layers.length) $('#bGo').click(); };
   $('#bGo').onclick = function () {
     startCapture(function (r) { openEditor({ init: { lat: r.lat, lon: r.lon, acc: r.acc, src: 'gps' }, replace: true }); });
   };
@@ -2353,13 +2400,16 @@ function openSettings(focus) {
   var body =
     '<details class="card" id="sTheme"><summary>' + ic('moon') + 'المظهر</summary><div class="in2"><div class="seg" id="thSeg"><button data-t="auto">تلقائي</button><button data-t="light">فاتح</button><button data-t="dark">ليلي</button></div></div></details>' +
     '<details class="card" id="sInstall"><summary>' + ic('down') + 'إضافة للشاشة الرئيسية</summary><div class="in2"><div class="tip" style="text-align:start;margin-bottom:10px">يعمل كتطبيق مستقل ودون إنترنت بعد أول فتح.</div><button class="btn pri" id="installApp">' + ic('down') + 'إضافة للشاشة الرئيسية</button></div></details>' +
+    '<details class="card" id="sLock"><summary>' + ic('key') + 'قفل البصمة</summary><div class="in2"><div class="row2"><div class="t"><b>قفل البصمة</b><small>يطلب بصمتك أو قفل هاتفك عند فتح البرنامج</small></div><button class="tg' + (S.set.lockOn ? ' on' : '') + '" id="lockTg" aria-label="قفل البصمة"></button></div></div></details>' +
     '<details class="card" id="sApps"><summary>' + ic('nav') + 'تطبيقات التوجيه</summary><div class="in2" id="appsBox"></div></details>' +
     '<details class="card" id="sAcc"><summary>' + ic('target') + 'الدقة والحفظ</summary><div class="in2">' +
     numField('nMin', 'الحد الأدنى المقبول للدقة', S.set.minAcc, 5, 500, 'متر', 'إن كانت الدقة أسوأ من هذا الرقم يظهر تحذير مع خيار «حفظ رغم ذلك».') +
     numField('nSec', 'مدة أخذ القراءات', S.set.capSecs, 3, 40, 'ثانية', 'يُختار أفضل قراءة خلال هذه المدة، وتنتهي أبكر إذا وصلت دقة ممتازة.') +
     numField('nDup', 'مسافة تنبيه التكرار', S.set.dupM, 1, 500, 'متر', 'ينبّهك عند حفظ موقع أقرب من هذه المسافة إلى دبوس محفوظ.') +
+    '<button class="btn" id="locSetBtn" style="margin-top:12px;width:100%">' + ic('target') + 'إعدادات الموقع ودقته في الهاتف</button>' +
     '</div></details>' +
     '<details class="card" id="sShare"><summary>' + ic('share') + 'المشاركة</summary><div class="in2">' +
+    '<label class="f">واتساب للمشاركة</label><div class="seg" id="waSeg"><button data-w="personal">عادي</button><button data-w="business">أعمال</button></div>' +
     '<label class="f">رابط صفحة المشاركة</label><div class="linkrow"><input class="in ltr locked" id="siteU" readonly value="' + esc(siteBase()) + '"><button class="btn" data-edit-link="siteU">تعديل</button></div>' +
     '<div class="tip" style="text-align:start;margin-top:4px">يبني رابط «افتح بأي برنامج» للمستلم، ويجب أن يحتوي المجلد على الملف <b>p.html</b>.</div>' +
     '<label class="f">رابط البرنامج</label><div class="linkrow"><input class="in ltr locked" id="appU" readonly value="' + esc(appLink()) + '"><button class="btn" data-edit-link="appU">تعديل</button></div>' +
@@ -2436,8 +2486,24 @@ function openSettings(focus) {
     });
   }
   bindNum('nMin', 'minAcc', 5, 500); bindNum('nSec', 'capSecs', 3, 40); bindNum('nDup', 'dupM', 1, 500); bindNum('nRem', 'remindDays', 1, 365);
-  // install as app
+  // fingerprint lock (works in the APK; same setting shown in the link)
+  if (hasBridge() && AndroidBridge.lockState) { try { window.__mdSetLockState(AndroidBridge.lockState()); } catch (e) { } }
+  $s('#lockTg').onclick = function () {
+    if (hasBridge() && AndroidBridge.toggleLock) { AndroidBridge.toggleLock(); return; }
+    dlg({ title: 'قفل البصمة', text: 'قفل البصمة يعمل في تطبيق APK، حيث يطلب بصمتك أو قفل هاتفك عند فتح البرنامج.', buttons: [{ t: 'حسناً', v: 1, cls: 'pri' }] });
+  };
+  // WhatsApp personal/business choice (saved in the link, effective in the APK)
+  function drawWa() { el.querySelectorAll('#waSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-w') === (S.set.waApp || 'personal')); }); }
+  drawWa();
+  $s('#waSeg').onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; S.set.waApp = b.getAttribute('data-w'); saveSet(); drawWa(); };
+  $s('#locSetBtn').onclick = function () { openLocSettings(); };
+  // install as app / quick-save shortcut in the APK (same section and button)
   $s('#installApp').onclick = async function () {
+    if (hasBridge() && AndroidBridge.addShortcut) {
+      var ok = false; try { ok = AndroidBridge.addShortcut(); } catch (e) { }
+      toast(ok ? 'أُضيف اختصار «موقعي الآن» إلى الشاشة الرئيسية' : 'وافق على إضافة الاختصار إن ظهرت لك نافذة');
+      return;
+    }
     var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
     if (standalone) { toast('MD Pins مضاف للشاشة الرئيسية بالفعل'); return; }
     var promptEvent = window.__mdInstallPrompt;
@@ -2587,6 +2653,7 @@ function openAbout() {
   $('#shareApp', el).onclick = async function () {
     var url = appLink();
     var data = { title: 'MD Pins', text: 'MD Pins — حفظ المواقع والمشاركة والتوجيه', url: url };
+    if (hasBridge() && AndroidBridge.shareText) { AndroidBridge.shareText(data.text + '\n' + url); return; }
     if (navigator.share) {
       try { await navigator.share(data); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
@@ -2769,7 +2836,7 @@ var Cloud = {
       this.busy = false; this.failed = true; this.setStatus(this.friendly(e), 'er');
       if (manual) toast(this.friendly(e));
     }
-    this.busy = false; updateSyncIndicator();
+    this.busy = false; updateSyncIndicator(); pushNotifState();
   }
 };
 
@@ -2818,6 +2885,7 @@ async function init() {
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (Store.isLS()) toast('تنبيه: التخزين المتقدم غير متاح، تُحفظ البيانات بشكل محدود. خذ نسخة احتياطية.');
   refreshLoc(true); checkGpsPermission(); armGpsBarTimer(); startGpsPoll();
+  pushNotifState(); setInterval(pushNotifState, 30000);
   initSW();
   if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) { } }
   window.addEventListener('online', function () { Cloud.dirty(); setTimeout(refineNames, 3000); });
