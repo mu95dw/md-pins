@@ -306,7 +306,7 @@ var MDNav = (function () {
   if (!D) {
     var lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon'));
     if (isFinite(lat) && isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
-      D = { lat: lat, lon: lon, name: q.get('n') || '', city: q.get('c') || '' };
+      D = { lat: lat, lon: lon, name: q.get('n') || '', city: q.get('c') || '', province: q.get('pr') || '', country: q.get('co') || '' };
     }
   }
   var app = document.getElementById('app');
@@ -321,7 +321,7 @@ var MDNav = (function () {
   var plus = D.plus || MDOlc.encode(D.lat, D.lon, 11);
   var p = { lat: D.lat, lon: D.lon, name: D.name || '', plus: plus };
   document.getElementById('nm').textContent = D.name || 'موقع محفوظ';
-  var sub = [D.city, D.country].filter(Boolean).join(' · ');
+  var sub = [D.city, D.province, D.country].filter(function (x, i, a) { return x && a.indexOf(x) === i; }).join('، ');
   document.getElementById('sb').textContent = sub || 'افتح الموقع بأي برنامج توجيه';
   document.title = (D.name || 'موقع') + ' — MD Pins';
   var coords = D.lat.toFixed(6) + ', ' + D.lon.toFixed(6);
